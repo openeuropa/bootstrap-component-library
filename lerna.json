@@ -26,14 +26,11 @@
   ],
   "command": {
     "version": {
-      "allowBranch": "chore/release-*"
+      "allowBranch": ["chore/release-*", "OEL-*"]
     },
     "publish": {
       "allowBranch": "master"
     },
-    "ignoreChanges": [
-      "**/test/**",
-      "**/*.md"
-    ]
+    "ignoreChanges": ["**/test/**", "**/*.md"]
   }
 }

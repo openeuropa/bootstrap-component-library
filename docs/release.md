@@ -2,8 +2,9 @@
 
 ### Update the version numbers:
 
-First, make sure you're up-to-date. You are on the `master` branch, with nothing
-new to pull.
+For a stable release, start from the up-to-date source branch intended for the
+release and create a branch named `chore/release-<version>`. Prepare the version
+and changelog there, then submit the changes for review and merge into `master`.
 From the list of new commits since the last release, determine what kind of
 release you're making: is it a patch? A new minor?
 
@@ -25,7 +26,15 @@ If you need to jump to a higher version number (e.g. if you're skipping some BCL
 pnpm update-version 2.6.0
 ```
 
-If you don't provide any arguments and just run `pnpm update-version`, lerna will try to infer the new version automatically from the git commits messages. This hasn't been tested yet in this repository, so please be careful when using it.
+Running `pnpm update-version` without arguments opens Lerna's interactive version
+selection prompt. It does not infer a version from commit messages with the
+current configuration.
+
+The script uses `--force-publish` to update every workspace package, including
+unchanged packages, so their versions match `lerna.json`. It updates versions
+locally without committing, tagging, pushing, or publishing. Version preparation
+is allowed on `chore/release-*` and `OEL-*` branches; publishing applies the
+stricter stable and preview branch rules below.
 
 ### Create a change log entry for the release:
 
@@ -56,6 +65,12 @@ For a branch preview:
    to `0.N.TIMESTAMP`, for example `0.5286.202612021430`. Timestamps may contain
    8, 12, or 14 digits. Use a new version for each preview; npm does not permit
    reusing a published version.
+   For example:
+
+   ```sh
+   pnpm update-version 0.5286.202612021430
+   ```
+
 2. Commit and push the version changes, and wait for CI to pass for that commit.
 3. Run **Publish npm packages**, selecting that branch and the `preview` type.
 4. Verify the packages on npm. The workflow derives the `ticket-N` dist-tag from
@@ -63,16 +78,25 @@ For a branch preview:
 
 All publishable package versions must match `lerna.json`. Preview ticket numbers
 must match the branch prefix. Publishing runs are serialized across all branches.
-The workflow builds assets using the existing publishing script, then runs
-`lerna publish from-package`, overriding Lerna's default branch restriction only
-for the selected branch. The workflow does not change versions, commit files,
+The validation job checks release metadata, audits dependencies, builds assets,
+checks generated files, runs tests, and checks bundle sizes for the selected
+commit. All checks must pass before the publishing job starts; a manual dispatch
+cannot skip them. Only the publishing job receives OIDC permission. Both jobs
+check out the same workflow event commit, even if the branch moves afterwards.
+
+The publishing job builds assets again in its fresh runner using the existing
+publishing script, then runs `lerna publish from-package`. Branch restrictions
+are enforced by the workflow's release validation. The workflow does not change versions, commit files,
 create tags, or create GitHub releases.
 
 ### Initial trusted publisher setup:
 
-The workflow must exist on the repository's default branch before GitHub offers
-manual dispatch. Merge the workflow there first, then include it on any preview
-branch you want to publish from. Protect changes to the publishing workflow and
+The workflow must exist on the repository's default branch, `development`, before
+GitHub offers manual dispatch. Merge the workflow there first, then include the
+workflow and its versioning changes on any preview branch you want to publish
+from. Promote these changes to `master` through the normal release process
+before attempting a stable publish: the selected branch must contain the workflow
+as well. Protect changes to the publishing workflow and
 restrict repository write access to people authorized to release packages.
 
 Configure every publishable package on npm with:

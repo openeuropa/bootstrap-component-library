@@ -20,11 +20,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  validate:
+    name: Validate release and run checks
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -37,8 +37,6 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
           registry-url: https://registry.npmjs.org
-      - name: Install npm with trusted publishing support
-        run: npm install --global npm@11.19.0
       - name: Install dependencies
         run: pnpm ci
       - name: Validate release and select npm tag
@@ -80,7 +78,41 @@ jobs:
           console.log(`Publishing ${packages.length} packages at ${version} with npm tag ${tag}`);
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\n`);
           NODE
+      - name: Audit dependencies
+        run: ./scripts/audit.sh
+      - name: Build generated assets
+        run: pnpm run build:assets
+      - name: Check generated files
+        run: scripts/check-generated-files.sh
+      - name: Tests
+        run: pnpm test
+      - name: Size limit
+        run: pnpm size
+
+  publish:
+    name: Publish verified release
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - name: Install npm with trusted publishing support
+        run: npm install --global npm@11.19.0
+      - name: Install dependencies
+        run: pnpm ci
       - name: Publish using OIDC
         env:
-          NPM_DIST_TAG: ${{ steps.release.outputs.tag }}
+          NPM_DIST_TAG: ${{ needs.validate.outputs.tag }}
         run: pnpm run publish --yes --dist-tag "$NPM_DIST_TAG" --allow-branch "$GITHUB_REF_NAME"
