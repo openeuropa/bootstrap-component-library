@@ -36,17 +36,79 @@ You'll need an [access token for the GitHub API](https://help.github.com/article
 
 ### Publish the packages:
 
-Once the version changes have been committed, you are ready to publish the packages.
+Packages are published by `.github/workflows/publish.yml` using npm trusted
+publishing (OIDC). No npm publishing token or local npm login is required for
+the workflow.
 
-First, make sure you're correctly logged in. If the command `pnpm whoami` doesn't return your npm username, then log in: `pnpm login`.
+For a stable release:
 
-Now, all you have to sit comfortably, run the following command, confirm the publishing and watch the magic happens:
+1. Commit the version changes and changelog, and merge them into `master`.
+2. Wait for CI to pass for that commit.
+3. Open GitHub Actions, select **Publish npm packages**, and click **Run workflow**.
+4. Select `master` and the `stable` release type.
+5. Check the workflow result and the package versions on npm before creating
+   the GitHub release. Stable versions must have a nonzero major version and
+   are published with the `latest` npm dist-tag.
 
+For a branch preview:
+
+1. On an `OEL-N-...` branch, manually set the version with `pnpm update-version`
+   to `0.N.TIMESTAMP`, for example `0.5286.202612021430`. Timestamps may contain
+   8, 12, or 14 digits. Use a new version for each preview; npm does not permit
+   reusing a published version.
+2. Commit and push the version changes, and wait for CI to pass for that commit.
+3. Run **Publish npm packages**, selecting that branch and the `preview` type.
+4. Verify the packages on npm. The workflow derives the `ticket-N` dist-tag from
+   the version (for example `ticket-5286`), leaving `latest` unchanged.
+
+All publishable package versions must match `lerna.json`. Preview ticket numbers
+must match the branch prefix. Publishing runs are serialized across all branches.
+The workflow builds assets using the existing publishing script, then runs
+`lerna publish from-package`, overriding Lerna's default branch restriction only
+for the selected branch. The workflow does not change versions, commit files,
+create tags, or create GitHub releases.
+
+### Initial trusted publisher setup:
+
+The workflow must exist on the repository's default branch before GitHub offers
+manual dispatch. Merge the workflow there first, then include it on any preview
+branch you want to publish from. Protect changes to the publishing workflow and
+restrict repository write access to people authorized to release packages.
+
+Configure every publishable package on npm with:
+
+- Provider: GitHub Actions
+- Repository: `openeuropa/bootstrap-component-library`
+- Workflow filename: `publish.yml`
+- Environment: unset (the workflow does not use a GitHub environment)
+- Permission: direct publishing
+
+For example, with npm 11.15.0 or later, package write access, and account 2FA:
+
+```sh
+npm login
+npm trust github @openeuropa/bcl-card \
+  --repo openeuropa/bootstrap-component-library \
+  --file publish.yml \
+  --allow-publish
+npm trust list @openeuropa/bcl-card
 ```
-pnpm run publish
-```
 
-Note: you might be bombarded with emails from npm (one for each published package), this is the price of success.
+For bulk setup, enumerate non-private Lerna packages, check existing trust
+configurations, and configure missing entries with a two-second delay between
+requests. Do not overwrite existing trust settings without reviewing them.
+Configure newly introduced packages once they exist on npm as well.
+
+npm may show a pending-validation deadline after configuration. Have the workflow
+ready before configuring packages, and complete an OIDC publish before the
+deadline shown in their settings. A local publish does not validate the workflow.
+After successful migration, revoke obsolete npm publishing tokens. Keep any
+credentials needed for other purposes separate.
+
+See the [npm trusted publishing guide](https://docs.npmjs.com/trusted-publishers/)
+and [npm trust bulk setup](https://docs.npmjs.com/cli/v11/commands/npm-trust/#bulk-usage).
+Update the Confluence OEL Release Procedures with the same stable and preview
+steps when rolling out this workflow.
 
 ### Create a new GitHub release:
 
@@ -54,22 +116,11 @@ Final step: create a new GitHub release from the `master` branch. The tag versio
 
 ## Troubleshooting:
 
-In case of a failure during the release of the packages on npmjs.com which results in a subset of the packages being published, retry to publish the missing ones after clearing history:
+If only some packages were published, inspect the failed workflow and fix the
+underlying problem (for example, a missing or expired trusted publisher). Then
+rerun the failed job for the same commit and release type. Lerna's `from-package`
+mode discovers package versions missing from npm and publishes those remaining
+versions. Verify the final versions and dist-tags across all packages.
 
-```
-pnpm run publish
-```
-
-then, after the failure:
-
-```
-git reset --hard
-```
-
-and then again.
-
-```
-pnpm run publish
-```
-
-until the whole set of packages gets published, hopefully.
+Do not reset git history or bump the version merely to retry a partial publish.
+If the package contents need to change, prepare a new version instead.
