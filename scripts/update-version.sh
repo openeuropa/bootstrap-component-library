@@ -12,5 +12,5 @@ set -x
 cd "$(dirname "$0")"
 cd ..
 
-# Update version
-pnpm exec lerna version --no-push --no-git-tag-version "$@"
+# Keep all workspace versions aligned with the publishing workflow's checks.
+pnpm exec lerna version --force-publish --no-push --no-git-tag-version "$@"
