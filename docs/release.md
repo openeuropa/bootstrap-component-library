@@ -223,8 +223,9 @@ If the package contents need to change, prepare a new version instead.
 
 If npm reports `E422` while verifying provenance, check `repository.url` in the
 rejected package's `package.json`. It must identify this repository, for example
-`git+https://github.com/openeuropa/bootstrap-component-library.git`. The workflow
-validates this field before publishing. Keep provenance enabled and correct the
+`git+https://github.com/openeuropa/bootstrap-component-library.git`, the same as
+the root `package.json`. CI and the publishing workflow check this with
+`node scripts/check-package-metadata.mjs`. Keep provenance enabled and correct the
 metadata. If only unpublished packages need this correction, commit it and start
 a new workflow run on the updated commit using the same version. Already
 published package versions are skipped. Rerunning the old job would use the old
