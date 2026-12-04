@@ -169,6 +169,42 @@ and [npm trust bulk setup](https://docs.npmjs.com/cli/v11/commands/npm-trust/#bu
 Update the Confluence OEL Release Procedures with the same stable and preview
 steps when rolling out this workflow.
 
+### First publish of a new package:
+
+npm requires a package to exist on the registry before its trusted publisher can
+be configured. This applies to previews too: the OIDC workflow cannot create a
+brand-new package. Complete this one-time setup for each new publishable package
+before running the release workflow.
+
+1. Prepare and commit a unique preview version on the ticket branch as described
+   above. Obtain release approval and run the audit, asset build, generated-file
+   checks, tests, and size checks before the manual publish. GitHub environment
+   approval does not cover local publishing.
+2. From the new package's directory, run `pnpm pack` after building the assets.
+   Inspect the resulting archive to confirm the package files and dependency
+   versions are correct. Publish the built package, rather than an empty
+   placeholder. If several new packages depend on each other, publish their
+   dependencies first.
+3. Use `npm login` and interactive 2FA to publish that archive with public access
+   and the ticket's preview tag. For example, replacing the archive path:
+
+   ```sh
+   npm publish /path/to/new-package.tgz --access public --tag ticket-5286
+   ```
+
+   Do not use `latest` for this preview. Publish only the new packages manually;
+   the repository-root `npm publish` invokes the monorepo publishing script.
+
+4. Configure each new package's trusted publisher using `publish.yml` and
+   environment `npm-publish`, following the setup above.
+5. Run the preview workflow for the same commit and version to publish the
+   remaining packages. Lerna's `from-package` mode skips the versions already
+   published manually.
+6. Publish a subsequent unique preview version through the workflow before the
+   new trusted publishers' validation deadlines. Skipping the manually published
+   version does not validate OIDC for those packages. Verify their trust status
+   and `ticket-N` dist-tags on npm after that publish.
+
 ### Create a new GitHub release:
 
 Final step: create a new GitHub release from the `master` branch. The tag version should be prefixed with `v`, e.g. `v2.3.0`. As a title, you can use something like `2.3.0 (2019-06-14)` (like in the root `CHANGELOG.md` but without the link). And for the description of the release, you can copy-paste the entry generated in the root `CHANGELOG.md`.
