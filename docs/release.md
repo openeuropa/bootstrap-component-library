@@ -73,7 +73,8 @@ For a branch preview:
    pnpm update-version 0.5286.202612021430
    ```
 
-2. Commit and push the version changes, and wait for CI to pass for that commit.
+2. Commit and push the version changes. If the branch has an open PR, wait for
+   CI to pass for that commit.
 3. Run **Publish npm packages**, selecting that branch and the `preview` type.
 4. After validation passes, an authorized reviewer approves the `npm-publish`
    deployment under **Review deployments** in the workflow run.
