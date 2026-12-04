@@ -77,6 +77,8 @@ jobs:
           console.log(`Publishing ${packages.length} packages at ${version} with npm tag ${tag}`);
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\n`);
           NODE
+      - name: Check package metadata
+        run: node scripts/check-package-metadata.mjs
       - name: Audit dependencies
         run: ./scripts/audit.sh
       - name: Build generated assets

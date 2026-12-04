@@ -61,6 +61,8 @@ jobs:
         run: pnpm build:assets
       - name: Check generated files
         run: scripts/check-generated-files.sh
+      - name: Check package metadata
+        run: node scripts/check-package-metadata.mjs
       - name: Tests
         run: pnpm test
   deploy-preview:
