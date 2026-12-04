@@ -55,7 +55,9 @@ For a stable release:
 2. Wait for CI to pass for that commit.
 3. Open GitHub Actions, select **Publish npm packages**, and click **Run workflow**.
 4. Select `master` and the `stable` release type.
-5. Check the workflow result and the package versions on npm before creating
+5. After validation passes, an authorized reviewer approves the `npm-publish`
+   deployment under **Review deployments** in the workflow run.
+6. Check the workflow result and the package versions on npm before creating
    the GitHub release. Stable versions must have a nonzero major version and
    are published with the `latest` npm dist-tag.
 
@@ -73,7 +75,9 @@ For a branch preview:
 
 2. Commit and push the version changes, and wait for CI to pass for that commit.
 3. Run **Publish npm packages**, selecting that branch and the `preview` type.
-4. Verify the packages on npm. The workflow derives the `ticket-N` dist-tag from
+4. After validation passes, an authorized reviewer approves the `npm-publish`
+   deployment under **Review deployments** in the workflow run.
+5. Verify the packages on npm. The workflow derives the `ticket-N` dist-tag from
    the version (for example `ticket-5286`), leaving `latest` unchanged.
 
 All publishable package versions must match `lerna.json`. Preview ticket numbers
@@ -85,7 +89,9 @@ branches, including branches for the same ticket.
 The validation job checks release metadata, audits dependencies, builds assets,
 checks generated files, runs tests, and checks bundle sizes for the selected
 commit. All checks must pass before the publishing job starts; a manual dispatch
-cannot skip them. Only the publishing job receives OIDC permission. Both jobs
+cannot skip them. The publishing job references the `npm-publish` environment
+and waits for its configured approval rules before starting. Only that job
+receives OIDC permission. Both jobs
 check out the same workflow event commit, even if the branch moves afterwards.
 
 The publishing job builds assets again in its fresh runner using the existing
@@ -106,12 +112,27 @@ before attempting a stable publish: the selected branch must contain the workflo
 as well. Protect changes to the publishing workflow and
 restrict repository write access to people authorized to release packages.
 
+Before enabling publishing, create `npm-publish` under repository **Settings >
+Environments** and configure:
+
+- **Required reviewers:** the release approvers (users or teams). One listed
+  reviewer must approve each stable or preview publish.
+- **Prevent self-review:** enabled, so the person triggering a release cannot
+  approve their own deployment.
+- **Allow administrators to bypass configured protection rules:** disabled.
+- **Deployment branches and tags:** selected branches, with branch rules for
+  `master` and `OEL-*`. Do not add tag rules.
+
+Adding `environment: npm-publish` to YAML alone does not configure reviewers or
+branch restrictions. Finish these settings before running a release. Protect
+the workflow and limit who can change environment protection settings.
+
 Configure every publishable package on npm with:
 
 - Provider: GitHub Actions
 - Repository: `openeuropa/bootstrap-component-library`
 - Workflow filename: `publish.yml`
-- Environment: unset (the workflow does not use a GitHub environment)
+- Environment: `npm-publish` (must match exactly)
 - Permission: direct publishing
 
 For example, with npm 11.15.0 or later, package write access, and account 2FA:
@@ -121,6 +142,7 @@ npm login
 npm trust github @openeuropa/bcl-card \
   --repo openeuropa/bootstrap-component-library \
   --file publish.yml \
+  --env npm-publish \
   --allow-publish
 npm trust list @openeuropa/bcl-card
 ```
@@ -129,6 +151,12 @@ For bulk setup, enumerate non-private Lerna packages, check existing trust
 configurations, and configure missing entries with a two-second delay between
 requests. Do not overwrite existing trust settings without reviewing them.
 Configure newly introduced packages once they exist on npm as well.
+
+For packages already configured without an environment, replace that trusted
+publisher with one bound to `npm-publish`, and remove any unbound publisher for
+this workflow. Otherwise a modified workflow could omit the environment and
+publish without its approval rules. Review the existing configuration with
+`npm trust list PACKAGE` before replacing it.
 
 npm may show a pending-validation deadline after configuration. Have the workflow
 ready before configuring packages, and complete an OIDC publish before the
