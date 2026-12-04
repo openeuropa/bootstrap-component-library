@@ -50,16 +50,6 @@ jobs:
             .filter(p => !p.private);
           const version = JSON.parse(fs.readFileSync('lerna.json', 'utf8')).version;
           const fail = message => { throw new Error(message); };
-          const expectedRepository = 'https://github.com/openeuropa/bootstrap-component-library';
-          for (const pkg of packages) {
-            const manifest = JSON.parse(fs.readFileSync(`${pkg.location}/package.json`, 'utf8'));
-            const url = typeof manifest.repository === 'string'
-              ? manifest.repository : manifest.repository?.url;
-            const repository = (url || '').replace(/^git\+/, '').replace(/\.git\/?$/, '').replace(/\/$/, '');
-            if (repository !== expectedRepository) {
-              fail(`${pkg.name}: repository.url must match ${expectedRepository} for provenance.`);
-            }
-          }
           if (!packages.length || packages.some(p => p.version !== version)) {
             fail('All publishable packages must match the version in lerna.json.');
           }
@@ -87,6 +77,8 @@ jobs:
           console.log(`Publishing ${packages.length} packages at ${version} with npm tag ${tag}`);
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\n`);
           NODE
+      - name: Check package metadata
+        run: node scripts/check-package-metadata.mjs
       - name: Audit dependencies
         run: ./scripts/audit.sh
       - name: Build generated assets
