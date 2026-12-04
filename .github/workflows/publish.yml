@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: npm-publish
+  group: npm-publish-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -108,11 +108,9 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
           registry-url: https://registry.npmjs.org
-      - name: Install npm with trusted publishing support
-        run: npm install --global npm@11.19.0
       - name: Install dependencies
         run: pnpm ci
       - name: Publish using OIDC
         env:
           NPM_DIST_TAG: ${{ needs.validate.outputs.tag }}
-        run: pnpm run publish --yes --dist-tag "$NPM_DIST_TAG" --allow-branch "$GITHUB_REF_NAME"
+        run: pnpm run publish --yes --dist-tag "$NPM_DIST_TAG" --loglevel verbose

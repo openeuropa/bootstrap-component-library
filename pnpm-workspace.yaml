@@ -17,8 +17,8 @@ minimumReleaseAgeExclude:
   - "source-map-js@1.2.2"
   # GHSA-m5mm-p8h7-m29v: allow the fixed serializer before the cutoff.
   - "serialize-javascript@7.1.3"
-  # GHSA-ghv9-86vm-4v8m: allow patched Windows argument escaping.
-  - "cross-spawn@6.0.7 || 7.1.0"
+  # GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f: allow patched Windows argument escaping.
+  - "cross-spawn@6.0.10 || 7.1.2"
 # Reject dependency releases whose publishing trust evidence is weaker than
 # an earlier release of the same package.
 trustPolicy: no-downgrade
@@ -53,9 +53,9 @@ overrides:
   'brace-expansion@<1.1.21': 1.1.21
   'brace-expansion@>=2.0.0 <2.1.7': 2.1.7
   'brace-expansion@>=3.0.0 <5.0.12': 5.0.12
-  # GHSA-ghv9-86vm-4v8m; preserve each consumer's major version.
-  'cross-spawn@<6.0.7': 6.0.7
-  'cross-spawn@>=7.0.0 <7.1.0': 7.1.0
+  # GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f; preserve each consumer's major version.
+  'cross-spawn@<6.0.10': 6.0.10
+  'cross-spawn@>=7.0.0 <7.1.2': 7.1.2
   'fast-uri@>=3.0.0 <3.1.9': 3.1.9
   'follow-redirects@<1.16.1': 1.16.1
   'handlebars@<4.7.10': 4.7.10

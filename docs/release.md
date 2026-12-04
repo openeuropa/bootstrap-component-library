@@ -77,7 +77,11 @@ For a branch preview:
    the version (for example `ticket-5286`), leaving `latest` unchanged.
 
 All publishable package versions must match `lerna.json`. Preview ticket numbers
-must match the branch prefix. Publishing runs are serialized across all branches.
+must match the branch prefix. Publishing runs are serialized per branch, so
+previews on other branches do not replace a waiting stable release. Within one
+branch, a new dispatch replaces any older waiting run but does not cancel the
+running release. Use distinct preview versions when publishing from different
+branches, including branches for the same ticket.
 The validation job checks release metadata, audits dependencies, builds assets,
 checks generated files, runs tests, and checks bundle sizes for the selected
 commit. All checks must pass before the publishing job starts; a manual dispatch
@@ -85,8 +89,11 @@ cannot skip them. Only the publishing job receives OIDC permission. Both jobs
 check out the same workflow event commit, even if the branch moves afterwards.
 
 The publishing job builds assets again in its fresh runner using the existing
-publishing script, then runs `lerna publish from-package`. Branch restrictions
-are enforced by the workflow's release validation. The workflow does not change versions, commit files,
+publishing script, then runs `lerna publish from-package` with verbose logging
+to expose OIDC errors. Lerna handles OIDC and registry publishing through its own
+libraries; installing a separate npm CLI version is unnecessary. Branch
+restrictions are enforced by the workflow's release validation, not by Lerna's
+`from-package` mode. The workflow does not change versions, commit files,
 create tags, or create GitHub releases.
 
 ### Initial trusted publisher setup:
