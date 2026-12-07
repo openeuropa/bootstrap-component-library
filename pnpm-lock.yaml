@@ -11,19 +11,25 @@ overrides:
   '@istanbuljs/load-nyc-config>js-yaml': 3.15.2
   '@tootallnate/once': 3.0.1
   axios@<1.20.0: 1.20.0
-  basic-ftp@<6.2.1: 6.2.1
+  basic-ftp@<6.2.4: 6.2.4
   brace-expansion@<1.1.21: 1.1.21
   brace-expansion@>=2.0.0 <2.1.7: 2.1.7
   brace-expansion@>=3.0.0 <5.0.12: 5.0.12
+  cross-spawn@<6.0.10: 6.0.10
+  cross-spawn@>=7.0.0 <7.1.2: 7.1.2
   fast-uri@>=3.0.0 <3.1.9: 3.1.9
-  follow-redirects@<1.16.1: 1.16.1
+  follow-redirects@<1.16.2: 1.16.2
+  glob@>=9.0.0 <14.0.6: 14.0.6
   handlebars@<4.7.10: 4.7.10
   http-cache-semantics@<4.3.0: 4.3.0
+  engine.io@<6.6.13: 6.6.13
   esbuild@>=0.27.3 <0.28.1: 0.28.1
   ip-address@<10.7.4: 10.7.4
+  joi@>=17.1.1 <17.13.9: 17.13.9
   js-yaml@>=3.0.0 <3.15.2: 3.15.2
   js-yaml@>=4.0.0 <4.3.2: 4.3.2
   locutus: 3.0.36
+  minimatch@>=7.0.0 <11.0.10: 11.0.10
   minimatch@3.1.4>brace-expansion: 1.1.21
   nanoid@<3.3.18: 3.3.18
   nanoid@>=4.0.0 <5.1.16: 5.1.16
@@ -34,9 +40,10 @@ overrides:
   shell-quote@>=1.8.4 <1.11.0: 1.11.0
   smol-toml@<1.9.0: 1.9.1
   tar: 7.5.22
+  terser@>=5.0.0 <5.51.3: 5.51.3
   undici@>=4.0.0 <6.29.1: 6.29.1
-  webpack-dev-middleware@<7.4.5: 7.4.5
-  ws: 8.21.0
+  webpack-dev-middleware@<7.4.6: 7.4.6
+  ws: 8.23.0
 
 packageExtensionsChecksum: sha256-bDBi5OrvEkalWgnRry3XIFQ+QXrLusQYvrqC4Qd+Ejc=
 
@@ -127,8 +134,8 @@ importers:
         specifier: ^29.16.6
         version: 29.16.6(eslint@10.11.0)(jest@30.5.2(@types/node@26.6.2))(typescript@7.0.2)
       glob:
-        specifier: 13.0.6
-        version: 13.0.6
+        specifier: 14.0.6
+        version: 14.0.6
       globals:
         specifier: 17.12.0
         version: 17.12.0
@@ -295,7 +302,7 @@ importers:
   src/components/bcl-accordion:
     dependencies:
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-alert: {}
@@ -303,7 +310,7 @@ importers:
   src/components/bcl-badge:
     dependencies:
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-blockquote: {}
@@ -311,76 +318,76 @@ importers:
   src/components/bcl-breadcrumb:
     dependencies:
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-button:
     dependencies:
       '@openeuropa/bcl-icon':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-spinner':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-button-group:
     dependencies:
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-form-input':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-card:
     dependencies:
       '@openeuropa/bcl-badge':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-card-layout:
     dependencies:
       '@openeuropa/bcl-card':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-carousel:
     dependencies:
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-carousel-v2:
     dependencies:
       '@openeuropa/bcl-icon':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-dropdown:
     dependencies:
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-form:
     dependencies:
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-form-input':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-select':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-textarea':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-form-input: {}
@@ -388,7 +395,7 @@ importers:
   src/components/bcl-heading:
     dependencies:
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-icon: {}
@@ -396,22 +403,22 @@ importers:
   src/components/bcl-link:
     dependencies:
       '@openeuropa/bcl-icon':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-list-group:
     dependencies:
       '@openeuropa/bcl-badge':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-form-input':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-modal: {}
@@ -419,43 +426,43 @@ importers:
   src/components/bcl-navbar:
     dependencies:
       '@openeuropa/bcl-form':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-navigation':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-navigation:
     dependencies:
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-dropdown':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-mega-menu':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-offcanvas:
     dependencies:
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-pagination:
     dependencies:
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-pagination-v2:
     dependencies:
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/components/bcl-placeholder: {}
@@ -475,202 +482,202 @@ importers:
   src/components/bcl-twig-templates:
     devDependencies:
       '@openeuropa/bcl-accordion':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-alert':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-badge':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-banner':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-base-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-blockquote':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-breadcrumb':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-button-group':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-card':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-card-layout':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-carousel':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-carousel-v2':
-        specifier: workspace:^1.17.1
+        specifier: workspace:^1.18.0
         version: link:../bcl-carousel-v2
       '@openeuropa/bcl-contact-form':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-content-banner':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-date-block':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-description-list':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-dropdown':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-event':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-fact-figures':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-featured-media':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-file':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-footer':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-form':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-form-input':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-gallery':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-glossary':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: link:../../compositions/bcl-glossary
       '@openeuropa/bcl-group':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-header':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-heading':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-icon':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-inpage-navigation':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-landing-page':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-language-list':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-language-switcher':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: link:../../compositions/bcl-language-switcher
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-links-block':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-list-group':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-listing':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-mega-menu':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-modal':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-multilingual':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: link:../../compositions/bcl-multilingual
       '@openeuropa/bcl-navbar':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-navigation':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-news':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: link:../../compositions/bcl-news
       '@openeuropa/bcl-offcanvas':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-page':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-pagination':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-pagination-v2':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-person':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: link:../../compositions/bcl-person
       '@openeuropa/bcl-placeholder':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-progress':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-project':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-project-status':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-recent-activities':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-search':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: link:../../compositions/bcl-search
       '@openeuropa/bcl-search-form':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-select':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-spinner':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-subscription':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-subscription-block':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-table':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-textarea':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-timeline':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-toasts':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-user':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       copyfiles:
         specifier: 2.4.1
@@ -684,40 +691,40 @@ importers:
   src/compositions/bcl-banner:
     dependencies:
       '@openeuropa/bcl-heading':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-base-templates:
     dependencies:
       '@openeuropa/bcl-badge':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-content-banner':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-footer':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-header':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-listing':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-offcanvas':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-pagination':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-select':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-color-scheme: {}
@@ -727,19 +734,19 @@ importers:
   src/compositions/bcl-contact-form:
     dependencies:
       '@openeuropa/bcl-base-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-form':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-content-banner:
     dependencies:
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-card':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-date-block: {}
@@ -747,139 +754,139 @@ importers:
   src/compositions/bcl-description-list:
     dependencies:
       '@openeuropa/bcl-heading':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-icon':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-event:
     dependencies:
       '@openeuropa/bcl-base-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-fact-figures:
     dependencies:
       '@openeuropa/bcl-heading':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-icon':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-featured-media:
     dependencies:
       '@openeuropa/bcl-heading':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-file:
     dependencies:
       '@openeuropa/bcl-heading':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-icon':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-footer:
     dependencies:
       '@openeuropa/bcl-modal':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-navbar':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-gallery:
     dependencies:
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-carousel':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-heading':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-icon':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-glossary:
     dependencies:
       '@openeuropa/bcl-base-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-file':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-heading':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-pagination':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-search-form':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-select':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-group:
     dependencies:
       '@openeuropa/bcl-base-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-dropdown':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-icon':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-listing':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-navigation':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-recent-activities':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-user':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-header:
     dependencies:
       '@openeuropa/bcl-breadcrumb':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-language-list':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-modal':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-navbar':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-icons-list: {}
@@ -887,7 +894,7 @@ importers:
   src/compositions/bcl-inpage-navigation:
     dependencies:
       '@openeuropa/bcl-navigation':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
     devDependencies:
       lorem-ipsum:
@@ -897,67 +904,67 @@ importers:
   src/compositions/bcl-landing-page:
     dependencies:
       '@openeuropa/bcl-banner':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-base-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-featured-media':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-listing':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-language-list:
     dependencies:
       '@openeuropa/bcl-icon':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-modal':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-language-switcher:
     dependencies:
       '@openeuropa/bcl-alert':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-links-block:
     dependencies:
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-listing:
     dependencies:
       '@openeuropa/bcl-card-layout':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-heading':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-mega-menu:
     dependencies:
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-dropdown':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-multilingual: {}
@@ -971,157 +978,157 @@ importers:
   src/compositions/bcl-procurement:
     dependencies:
       '@openeuropa/bcl-base-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-description-list':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-file':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-modal':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-project:
     dependencies:
       '@openeuropa/bcl-base-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-carousel':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-description-list':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-featured-media':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-heading':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-inpage-navigation':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-project-status':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-project-status:
     dependencies:
       '@openeuropa/bcl-badge':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-heading':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-progress':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-publication:
     dependencies:
       '@openeuropa/bcl-base-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-file':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-inpage-navigation':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-recent-activities:
     dependencies:
       '@openeuropa/bcl-icon':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-search:
     dependencies:
       '@openeuropa/bcl-search-form':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-search-form:
     dependencies:
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-form-input':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-icon':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-subscription:
     dependencies:
       '@openeuropa/bcl-subscription-block':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-subscription-block:
     dependencies:
       '@openeuropa/bcl-alert':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-form':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-modal':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-timeline:
     dependencies:
       '@openeuropa/bcl-heading':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-user:
     dependencies:
       '@openeuropa/bcl-base-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-card':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-form':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-link':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-navigation':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/compositions/bcl-vacancy:
     dependencies:
       '@openeuropa/bcl-base-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-button':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-description-list':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-file':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-modal':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/data/accordion: {}
@@ -1155,10 +1162,10 @@ importers:
   src/data/header:
     dependencies:
       '@openeuropa/bcl-data-breadcrumb':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-language-list':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
 
   src/data/icon:
@@ -1207,13 +1214,13 @@ importers:
         specifier: 3.13.0
         version: 3.13.0
       '@openeuropa/bcl-bootstrap':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-builder':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1(@types/babel__core@7.20.5)
       '@openeuropa/bcl-twig-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@rollup/plugin-replace':
         specifier: 6.0.3
@@ -1228,8 +1235,8 @@ importers:
         specifier: 7.5.0
         version: 7.5.0
       glob:
-        specifier: 13.0.6
-        version: 13.0.6
+        specifier: 14.0.6
+        version: 14.0.6
       npm-run-all:
         specifier: 4.1.5
         version: 4.1.5
@@ -1375,16 +1382,16 @@ importers:
         specifier: 5.2.9
         version: 5.2.9
       '@openeuropa/bcl-bootstrap':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@openeuropa/bcl-builder':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1(@types/babel__core@7.20.5)
       '@openeuropa/bcl-theme-default':
-        specifier: workspace:^1.17.1
+        specifier: workspace:^1.18.0
         version: link:../default
       '@openeuropa/bcl-twig-templates':
-        specifier: ^1.17.1
+        specifier: ^1.18.0
         version: 1.21.1
       '@rollup/plugin-replace':
         specifier: 6.0.3
@@ -1399,8 +1406,8 @@ importers:
         specifier: 7.5.0
         version: 7.5.0
       glob:
-        specifier: 13.0.6
-        version: 13.0.6
+        specifier: 14.0.6
+        version: 14.0.6
       npm-run-all:
         specifier: 4.1.5
         version: 4.1.5
@@ -3416,17 +3423,12 @@ packages:
       '@types/node':
         optional: true
 
-  '@isaacs/cliui@8.0.2':
-    resolution: {integrity: sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==}
-    engines: {node: '>=12'}
-
-  '@isaacs/cliui@9.0.0':
-    resolution: {integrity: sha512-AokJm4tuBHillT+FpMtxQ60n8ObyXBatq7jD2/JA9dxbDDokKQm8KMht5ibGzLVU9IJDIKK4TPKgMHEYMn3lMg==}
-    engines: {node: '>=18'}
-
   '@isaacs/fs-minipass@4.0.1':
     resolution: {integrity: sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==}
     engines: {node: '>=18.0.0'}
+
+  '@isaacs/nonrecursive-glob-match@1.1.0':
+    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
 
   '@isaacs/string-locale-compare@1.1.0':
     resolution: {integrity: sha512-SQ7Kzhh9+D+ZW9MA0zkYv3VXhIDNx+LzM6EJ+/65I3QY+enU6Itte7E5XX7EWrqLW2FN4n06GWzBnPoC3th2aQ==}
@@ -3567,9 +3569,6 @@ packages:
 
   '@jridgewell/source-map@0.3.11':
     resolution: {integrity: sha512-ZMp1V8ZFcPG5dIWnQLr3NSI1MiCU7UETdS/A0G8V/XWHvJv3ZsFqutJn1Y5RPmAPX6F3BiE397OqveU/9NCuIA==}
-
-  '@jridgewell/source-map@0.3.6':
-    resolution: {integrity: sha512-1ZJTZebgqllO79ue2bm3rIGud/bOe0pP5BjSRCRxxYkEZS8STV7zN84UBbiYu7jy+eCKSnVIUgoWWE/tt+shMQ==}
 
   '@jridgewell/sourcemap-codec@1.5.5':
     resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
@@ -4603,10 +4602,6 @@ packages:
   '@parcel/watcher@2.6.0':
     resolution: {integrity: sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==}
     engines: {node: '>= 10.0.0'}
-
-  '@pkgjs/parseargs@0.11.0':
-    resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
-    engines: {node: '>=14'}
 
   '@pkgr/core@0.3.6':
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
@@ -5695,11 +5690,6 @@ packages:
     peerDependencies:
       acorn: ^6.0.0 || ^7.0.0 || ^8.0.0
 
-  acorn@8.16.0:
-    resolution: {integrity: sha512-UVJyE9MttOsBQIDKw1skb9nAwQuR5wuGD3+82K6JgJlm/Y+KI92oNsMNGZCYdDsVtRHSak0pcV5Dno5+4jh9sw==}
-    engines: {node: '>=0.4.0'}
-    hasBin: true
-
   acorn@8.18.0:
     resolution: {integrity: sha512-lGq+9yr1/GuAWaVYIHRjvvySG5/4VfKIvC8EWxStPdcDh/Ka7FG3twP6v4d5BkravUilhIAsG4Qj83t02LWUPQ==}
     engines: {node: '>=0.4.0'}
@@ -5780,10 +5770,6 @@ packages:
   ansi-styles@5.2.0:
     resolution: {integrity: sha512-Cxwpt2SfTzTtXcfOlzGEee8O+c+MmUgGrNiBcXnuWxuFJHe6a5Hz7qwhwe5OgaSYI0IJvkLqWX1ASG+cJOkEiA==}
     engines: {node: '>=10'}
-
-  ansi-styles@6.2.3:
-    resolution: {integrity: sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg==}
-    engines: {node: '>=12'}
 
   any-promise@1.3.0:
     resolution: {integrity: sha512-7UvmKalWRt1wgjL1RrGxoSJW/0QZFIegpeGvZG9kjp8vrRu55XTHbwnqq2GpXm9uLbcuhxm3IqX9OB4MZR1b2A==}
@@ -6006,8 +5992,8 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  basic-ftp@6.2.1:
-    resolution: {integrity: sha512-bK67isD+lKq46AU8vNtjvMaT2ZqAOAmNCbxUHlFBRD4k15NWxyEjmaKtZPlgce58So4BNTjITGQOVTjL9y0ECA==}
+  basic-ftp@6.2.4:
+    resolution: {integrity: sha512-6ACKOQxSlv5xka4i03ujfncNr9qp5yZNK3u0+yUFTAU4HfG5AeztCC9+R1I9dm8oq+1vt4RZ7cIRTBrdHqL2mw==}
     engines: {node: '>=10.0.0'}
 
   batch@0.6.1:
@@ -6043,9 +6029,6 @@ packages:
 
   brace-expansion@1.1.21:
     resolution: {integrity: sha512-9zeA+KLZNNzglF2TPKRQEDyx6Yby7daAkuy8MiPzpXPsYDWi/DRM8jmwUDxokQjYqBpv5DgPiwD4h4ZZSy1Ujw==}
-
-  brace-expansion@2.1.7:
-    resolution: {integrity: sha512-uZbew1NqdmPDTMJ8ah1y+b+9QEJrfkXFk3RcTQw3X0jW/xRUvFKsg1CfQdSYGdTbXZWExtU3J3ccxtnfw1Fi0g==}
 
   brace-expansion@5.0.12:
     resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
@@ -6496,12 +6479,12 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  cross-spawn@6.0.6:
-    resolution: {integrity: sha512-VqCUuhcd1iB+dsv8gxPttb5iZh/D0iubSP21g36KXdEuf6I5JiioesUVjpCdHV9MZRUfVFlvwtIUyPfxo5trtw==}
+  cross-spawn@6.0.10:
+    resolution: {integrity: sha512-mnRI2snHxN8nPvnqtsrVOngbIkcUnyary9aVcA7+tlvMDPRMo0Uo5zqrQl6AvuIdzlbiXGyOTvQ+meGTYaTi4A==}
     engines: {node: '>=4.8'}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   css-declaration-sorter@7.2.0:
@@ -6830,9 +6813,6 @@ packages:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
 
-  eastasianwidth@0.2.0:
-    resolution: {integrity: sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==}
-
   easy-extender@2.3.4:
     resolution: {integrity: sha512-8cAwm6md1YTiPpOvDULYJL4ZS6WfM5/cTeVVh4JsvyYZAoqlRVUpHL9Gr5Fy7HA6xcSZicUia3DeAgO3Us8E+Q==}
     engines: {node: '>= 4.0.0'}
@@ -6858,9 +6838,6 @@ packages:
 
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
-
-  emoji-regex@9.2.2:
-    resolution: {integrity: sha512-L18DaJsXSUk2+42pv8mLs5jJT2hqFkFE4j21wOmgbUqsZ2hL72NsUU785g9RXgo3s0ZNgVl42TiHp3ZtOv/Vyg==}
 
   emojis-list@3.0.0:
     resolution: {integrity: sha512-/kyM18EfinwXZbno9FyUGeFh87KC8HRQBQGildHZbEuRyWFOmv1U10o9BBp8XVZDVNNuQKyIGIu5ZYAAXJ0V2Q==}
@@ -6894,8 +6871,8 @@ packages:
     resolution: {integrity: sha512-HqD3yTBfnBxIrbnM1DoD6Pcq8NECnh8d4As1Qgh0z5Gg3jRRIqijury0CL3ghu/edArpUYiYqQiDUQBIs4np3Q==}
     engines: {node: '>=10.0.0'}
 
-  engine.io@6.6.10:
-    resolution: {integrity: sha512-9/lX2bdlizlCXMHRMOIm03VBQHQYC7VvydcxtTAUJRxNW1QzM/2PMFSmr6h/lCiMHcyCP6abK+t9Q+j4vekk8Q==}
+  engine.io@6.6.13:
+    resolution: {integrity: sha512-KoGsH77uceU1N1dyTEYgHTsEk9aEpwraBlzGtgph/OiCX5v3S27h/uwqKi8K2QLxWNoHDKWE/jW0bWbQrwwSmQ==}
     engines: {node: '>=10.2.0'}
 
   enhanced-resolve@5.25.1:
@@ -7256,8 +7233,8 @@ packages:
   fn.name@1.1.0:
     resolution: {integrity: sha512-GRnmB5gPyJpAhTQdSZTSp9uaPSvl09KoYcMQtsB9rQoOmzs9dH6ffeccH+Z+cv6P68Hu5bC6JjRh4Ah/mHSNRw==}
 
-  follow-redirects@1.16.1:
-    resolution: {integrity: sha512-FNvFGzoMLWmE6Yj9spb/zjd7yiNCHiAW9/Tg9CXrQ8wuu32HtlJOwWO11OJafl5FfY3DxTdQ0vj42zU1kvv5jg==}
+  follow-redirects@1.16.2:
+    resolution: {integrity: sha512-/kVP2U8z596Ia0gwFrwyIeo74ta5aVmSeU1FfAUMAmcEP5EP7zydmag3SLiN64NaRKef3lxsq7i/g7ltJQDGow==}
     engines: {node: '>=4.0'}
     peerDependencies:
       debug: '*'
@@ -7272,10 +7249,6 @@ packages:
   foreground-child@2.0.0:
     resolution: {integrity: sha512-dCIq9FpEcyQyXKCkyzmlPTFNgrCzPudOe+mhvJU5zAtlBnGVy2yKxtfsxK2tQBThwq225jcvBjpw1Gr40uzZCA==}
     engines: {node: '>=8.0.0'}
-
-  foreground-child@3.3.1:
-    resolution: {integrity: sha512-gIXjKqtFuWEgzFRJA9WCQeSJLZDjgJUOMCMzxtvFq/37KojM1BFGufqsCy0r4qSQmYLsZYMeyRqzIWOMup03sw==}
-    engines: {node: '>=14'}
 
   fork-ts-checker-webpack-plugin@9.1.0:
     resolution: {integrity: sha512-mpafl89VFPJmhnJ1ssH+8wmM2b50n+Rew5x42NeI2U78aRWgtkEtGmctp7iT16UjquJTjorEmIfESj3DxdW84Q==}
@@ -7412,19 +7385,8 @@ packages:
     peerDependencies:
       tslib: '2'
 
-  glob@10.5.0:
-    resolution: {integrity: sha512-DfXN8DfhJ7NH3Oe7cFmu3NCu1wKbkReJ8TorzSAFbSKrlNaQSKfIzqYqVY8zlbs2NLBbWpRiU52GX2PbaBVNkg==}
-    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-    hasBin: true
-
-  glob@11.1.0:
-    resolution: {integrity: sha512-vuNwKSaKiqm7g0THUBu2x7ckSs3XJLXE+2ssL7/MfTGPLLcrJQ/4Uq1CjPTtO5cCIiRxqvN6Twy1qOwhL0Xjcw==}
-    engines: {node: 20 || >=22}
-    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-    hasBin: true
-
-  glob@13.0.6:
-    resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
+  glob@14.0.6:
+    resolution: {integrity: sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==}
     engines: {node: 18 || 20 || >=22}
 
   glob@7.2.3:
@@ -7997,13 +7959,6 @@ packages:
     resolution: {integrity: sha512-HGYWWS/ehqTV3xN10i23tkPkpH46MLCIMFNCaaKNavAXTF1RkqxawEPtnjnGZ6XKSInBKkiOA5BKS+aZiY3AvA==}
     engines: {node: '>=8'}
 
-  jackspeak@3.4.3:
-    resolution: {integrity: sha512-OGlZQpz2yfahA/Rd1Y8Cd9SIEsqvXkLVoSw/cgwhnhFMDbsQFeZYoJJ7bIZBS9BcamUW96asq/npPWugM+RQBw==}
-
-  jackspeak@4.2.3:
-    resolution: {integrity: sha512-ykkVRwrYvFm1nb2AJfKKYPr0emF6IiXDYUaFx4Zn9ZuIH7MrzEZ3sD5RlqGXNRpHtvUHJyOnCEFxOlNDtGo7wg==}
-    engines: {node: 20 || >=22}
-
   jest-axe@11.0.0:
     resolution: {integrity: sha512-JuLD/QzqDn5QxpFUMkbmf55GiI+sdutpryRD//rIRuyEefYAuMfQbQZ53TsNtZXKV3rjgfD4KKTKPY+2Ga1mGw==}
     engines: {node: '>= 18.0.0'}
@@ -8165,8 +8120,8 @@ packages:
       node-notifier:
         optional: true
 
-  joi@17.13.8:
-    resolution: {integrity: sha512-iPKOGmiRw1jxf/JOPwxmCcUQAOdF359mdzYiP2DJ+TMX0YK2zjK3D+zYOaGjpumWxOFF/l2xVWjRVK5bGSLdEw==}
+  joi@17.13.9:
+    resolution: {integrity: sha512-llFCT2rVtfwgBCaIqxtjim+iHqrgss4ONiGSYiiGH9jnjWq90ppSRffqmqKvwpa8W+YfILyQV6XyGcegXX2T4g==}
 
   js-tokens@10.0.0:
     resolution: {integrity: sha512-lM/UBzQmfJRo9ABXbPWemivdCW8V2G8FHaHdypQaIy523snUjog0W71ayWXTjiR+ixeMyVHN2XcpnTd/liPg/Q==}
@@ -8405,10 +8360,6 @@ packages:
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
-  lru-cache@11.4.0:
-    resolution: {integrity: sha512-W+R+kFL4HgVxONq2bhXPi3bGpzGe/yEhVOp233qw9wCRtgncJ15P3bC+e4zZMu4Cq7d+WAJjXGW0uUkifhcatA==}
-    engines: {node: 20 || >=22}
-
   lru-cache@11.5.3:
     resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
     engines: {node: 20 || >=22}
@@ -8532,24 +8483,12 @@ packages:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
     engines: {node: '>=4'}
 
-  minimatch@10.2.3:
-    resolution: {integrity: sha512-Rwi3pnapEqirPSbWbrZaa6N3nmqq4Xer/2XooiOKyV3q12ML06f7MOuc5DVH8ONZIFhwIYQ3yzPH4nt7iWHaTg==}
-    engines: {node: 18 || 20 || >=22}
-
-  minimatch@10.2.5:
-    resolution: {integrity: sha512-MULkVLfKGYDFYejP07QOurDLLQpcjk7Fw+7jXS2R2czRQzR56yHRveU5NDJEOviH+hETZKSkIk5c+T23GjFUMg==}
-    engines: {node: 18 || 20 || >=22}
-
-  minimatch@10.2.6:
-    resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
-    engines: {node: 18 || 20 || >=22}
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+    engines: {node: 20 || >=22}
 
   minimatch@3.1.4:
     resolution: {integrity: sha512-twmL+S8+7yIsE9wsqgzU3E8/LumN3M3QELrBZ20OdmQ9jB2JvW5oZtBEmft84k/Gs5CG9mqtWc6Y9vW+JEzGxw==}
-
-  minimatch@9.0.9:
-    resolution: {integrity: sha512-OBwBN9AL4dqmETlpS2zasx+vTeWclWzkblfZk7KTA5j3jeOONz/tRCnZomUyvNg83wL5Zv9Ss6HMJXAgL8R2Yg==}
-    engines: {node: '>=16 || 14 >=14.17'}
 
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
@@ -9085,12 +9024,8 @@ packages:
   path-parse@1.0.7:
     resolution: {integrity: sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==}
 
-  path-scurry@1.11.1:
-    resolution: {integrity: sha512-Xa4Nw17FS9ApQFJ9umLiJS4orGjm7ZzwUrwamcGQuHSzDyth9boKDaycYdDcZDuqYATXw4HFXgaqWTctW/v1HA==}
-    engines: {node: '>=16 || 14 >=14.18'}
-
-  path-scurry@2.0.2:
-    resolution: {integrity: sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg==}
+  path-scurry@3.0.0:
+    resolution: {integrity: sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==}
     engines: {node: 18 || 20 || >=22}
 
   path-type@3.0.0:
@@ -10127,10 +10062,6 @@ packages:
     resolution: {integrity: sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==}
     engines: {node: '>=8'}
 
-  string-width@5.1.2:
-    resolution: {integrity: sha512-HnLOCR3vjcY8beoNLtcjZ5/nxn2afmME6lhrDrebokqMap+XbeW8n9TXpPDOqdGK5qcI3oT0GKTW6wC7EMiVqA==}
-    engines: {node: '>=12'}
-
   string-width@8.3.0:
     resolution: {integrity: sha512-ZbmZM0JCihQN91dWnxoipT2KOEyHqEyfRXUyjuRhW8b/xnqPDoq4gWEVApTVa9db2wN8mmoikgFBbjh71+cGeQ==}
     engines: {node: '>=20'}
@@ -10321,13 +10252,8 @@ packages:
       uglify-js:
         optional: true
 
-  terser@5.46.0:
-    resolution: {integrity: sha512-jTwoImyr/QbOWFFso3YoU3ik0jBBDJ6JTOQiy/J2YxVJdZCc+5u7skhNwiOR3FQIygFqVUPHl7qbbxtjW2K3Qg==}
-    engines: {node: '>=10'}
-    hasBin: true
-
-  terser@5.51.2:
-    resolution: {integrity: sha512-bWnjSNscmuI+GJze6ZupnHP8G/cTcsJF+bXCeQknk2SHQsgbNJnLrqiH9jZ2W4STPVXH2mDKKRX3iwPhc9Cn/Q==}
+  terser@5.51.3:
+    resolution: {integrity: sha512-j5jPZZ6Sz0Eg2unusKhdRzUhUlHXJ3Bw2AkIXyJ6AqajWwihUlZOdJS+KSnZzmtVk6mFGdm3hHg0+M2sgyEz5Q==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -10678,8 +10604,8 @@ packages:
     resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
     engines: {node: '>=12'}
 
-  webpack-dev-middleware@7.4.5:
-    resolution: {integrity: sha512-uxQ6YqGdE4hgDKNf7hUiPXOdtkXvBJXrfEGYSx7P7LC8hnUYGK70X6xQXUvXeNyBDDcsiQXpG2m3G9vxowaEuA==}
+  webpack-dev-middleware@7.4.6:
+    resolution: {integrity: sha512-yBWCMvIfUmuhAE8vdqUKzH0vg9kuWN0KeG4vBnqRplUFHRU7lMQjkiJWxVQzvo2BTewqhPhDlMB41rAt2jVA9A==}
     engines: {node: '>= 18.12.0'}
     peerDependencies:
       webpack: ^5.0.0
@@ -10781,10 +10707,6 @@ packages:
     resolution: {integrity: sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==}
     engines: {node: '>=10'}
 
-  wrap-ansi@8.1.0:
-    resolution: {integrity: sha512-si7QWI6zUMq56bESFvagtmzMdGOtoxfR+Sez11Mobfc7tm+VkUckk9bW2UeffTGVUbOksxmSw0AA2gs8g71NCQ==}
-    engines: {node: '>=12'}
-
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
@@ -10806,8 +10728,8 @@ packages:
     resolution: {integrity: sha512-OTIk8iR8/aCRWBqvxrzxR0hgxWpnYBblY1S5hDWBQfk/VFmJwzmJgQFN3WsoUKHISv2eAwe+PpbUzyL1CKTLXg==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
+  ws@8.23.0:
+    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -10932,7 +10854,7 @@ snapshots:
       chokidar: 5.0.0
       commander: 14.0.3
       convert-source-map: 2.0.0
-      glob: 13.0.6
+      glob: 14.0.6
       slash: 5.1.0
 
   '@babel/code-frame@7.29.0':
@@ -12906,7 +12828,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@7.2.0)
-      minimatch: 10.2.6
+      minimatch: 11.0.10
     transitivePeerDependencies:
       - supports-color
 
@@ -13092,20 +13014,11 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.2
 
-  '@isaacs/cliui@8.0.2':
-    dependencies:
-      string-width: 5.1.2
-      string-width-cjs: string-width@4.2.3
-      strip-ansi: 7.2.0
-      strip-ansi-cjs: strip-ansi@6.0.1
-      wrap-ansi: 8.1.0
-      wrap-ansi-cjs: wrap-ansi@7.0.0
-
-  '@isaacs/cliui@9.0.0': {}
-
   '@isaacs/fs-minipass@4.0.1':
     dependencies:
       minipass: 7.1.3
+
+  '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
   '@isaacs/string-locale-compare@1.1.0': {}
 
@@ -13242,7 +13155,7 @@ snapshots:
       chalk: 4.1.2
       collect-v8-coverage: 1.0.3
       exit-x: 0.2.2
-      glob: 13.0.6
+      glob: 14.0.6
       graceful-fs: 4.2.11
       istanbul-lib-coverage: 3.2.2
       istanbul-lib-instrument: 6.0.3
@@ -13341,11 +13254,6 @@ snapshots:
   '@jridgewell/resolve-uri@3.1.2': {}
 
   '@jridgewell/source-map@0.3.11':
-    dependencies:
-      '@jridgewell/gen-mapping': 0.3.13
-      '@jridgewell/trace-mapping': 0.3.31
-
-  '@jridgewell/source-map@0.3.6':
     dependencies:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
@@ -13579,7 +13487,7 @@ snapshots:
       hosted-git-info: 9.0.3
       json-stringify-nice: 1.1.4
       lru-cache: 11.5.3
-      minimatch: 10.2.3
+      minimatch: 11.0.10
       nopt: 8.1.0
       npm-install-checks: 7.1.2
       npm-package-arg: 13.0.1
@@ -13636,8 +13544,8 @@ snapshots:
     dependencies:
       '@npmcli/name-from-folder': 4.0.0
       '@npmcli/package-json': 7.0.2
-      glob: 13.0.6
-      minimatch: 10.2.6
+      glob: 14.0.6
+      minimatch: 11.0.10
 
   '@npmcli/metavuln-calculator@9.0.3':
     dependencies:
@@ -13665,7 +13573,7 @@ snapshots:
   '@npmcli/package-json@7.0.2':
     dependencies:
       '@npmcli/git': 7.0.2
-      glob: 11.1.0
+      glob: 14.0.6
       hosted-git-info: 9.0.3
       json-parse-even-better-errors: 5.0.0
       proc-log: 6.1.0
@@ -13696,7 +13604,7 @@ snapshots:
   '@nx/devkit@23.2.1(nx@23.2.1(@swc/core@1.16.12))':
     dependencies:
       ejs: 5.0.1
-      minimatch: 10.2.5
+      minimatch: 11.0.10
       nx: 23.2.1(@swc/core@1.16.12)
       semver: 7.8.5
       tslib: 2.8.1
@@ -14352,9 +14260,6 @@ snapshots:
       '@parcel/watcher-win32-arm64': 2.6.0
       '@parcel/watcher-win32-x64': 2.6.0
 
-  '@pkgjs/parseargs@0.11.0':
-    optional: true
-
   '@pkgr/core@0.3.6': {}
 
   '@popperjs/core@2.11.8': {}
@@ -14469,7 +14374,7 @@ snapshots:
     dependencies:
       serialize-javascript: 7.1.3
       smob: 1.6.1
-      terser: 5.46.0
+      terser: 5.51.3
     optionalDependencies:
       rollup: 4.59.0
 
@@ -14772,7 +14677,7 @@ snapshots:
       terser-webpack-plugin: 5.4.0(@swc/core@1.16.12)(webpack@5.111.1(@swc/core@1.16.12)(postcss@8.5.28))
       ts-dedent: 2.3.0
       webpack: 5.111.1(@swc/core@1.16.12)(postcss@8.5.28)
-      webpack-dev-middleware: 7.4.5(webpack@5.111.1(@swc/core@1.16.12)(postcss@8.5.28))
+      webpack-dev-middleware: 7.4.6(webpack@5.111.1(@swc/core@1.16.12)(postcss@8.5.28))
       webpack-hot-middleware: 2.26.1
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
@@ -14813,7 +14718,7 @@ snapshots:
       terser-webpack-plugin: 5.4.0(@swc/core@1.16.12)(webpack@5.111.1(@swc/core@1.16.12)(postcss@8.5.28))
       ts-dedent: 2.3.0
       webpack: 5.111.1(@swc/core@1.16.12)(postcss@8.5.28)
-      webpack-dev-middleware: 7.4.5(webpack@5.111.1(@swc/core@1.16.12)(postcss@8.5.28))
+      webpack-dev-middleware: 7.4.6(webpack@5.111.1(@swc/core@1.16.12)(postcss@8.5.28))
       webpack-hot-middleware: 2.26.1
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
@@ -14860,7 +14765,7 @@ snapshots:
   '@storybook/codemod@10.6.3(@babel/preset-env@7.29.5(@babel/core@7.29.7))(@types/react@19.2.14)(react@19.2.4)':
     dependencies:
       '@types/cross-spawn': 6.0.6
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       es-toolkit: 1.44.0
       jscodeshift: 0.15.2(@babel/preset-env@7.29.5(@babel/core@7.29.7))
       prettier: 3.9.9
@@ -15062,7 +14967,7 @@ snapshots:
   '@tufjs/models@4.1.0':
     dependencies:
       '@tufjs/canonical-json': 2.0.0
-      minimatch: 10.2.6
+      minimatch: 11.0.10
 
   '@tybys/wasm-util@0.10.4':
     dependencies:
@@ -15211,7 +15116,7 @@ snapshots:
       '@typescript-eslint/types': 8.70.1
       '@typescript-eslint/visitor-keys': 8.70.1
       debug: 4.4.3(supports-color@7.2.0)
-      minimatch: 10.2.6
+      minimatch: 11.0.10
       semver: 7.8.5
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@7.0.2)
@@ -15492,8 +15397,6 @@ snapshots:
     dependencies:
       acorn: 8.18.0
 
-  acorn@8.16.0: {}
-
   acorn@8.18.0: {}
 
   agent-base@6.0.2(supports-color@7.2.0):
@@ -15570,8 +15473,6 @@ snapshots:
       color-convert: 2.0.1
 
   ansi-styles@5.2.0: {}
-
-  ansi-styles@6.2.3: {}
 
   any-promise@1.3.0: {}
 
@@ -15665,7 +15566,7 @@ snapshots:
 
   axios@1.20.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
-      follow-redirects: 1.16.1(debug@4.4.3(supports-color@7.2.0))
+      follow-redirects: 1.16.2(debug@4.4.3(supports-color@7.2.0))
       form-data: 4.0.6
       https-proxy-agent: 5.0.1(supports-color@7.2.0)
       proxy-from-env: 2.1.0
@@ -15854,7 +15755,7 @@ snapshots:
 
   baseline-browser-mapping@2.11.26: {}
 
-  basic-ftp@6.2.1: {}
+  basic-ftp@6.2.4: {}
 
   batch@0.6.1: {}
 
@@ -15890,10 +15791,6 @@ snapshots:
     dependencies:
       balanced-match: 1.0.2
       concat-map: 0.0.1
-
-  brace-expansion@2.1.7:
-    dependencies:
-      balanced-match: 1.0.2
 
   brace-expansion@5.0.12:
     dependencies:
@@ -16030,7 +15927,7 @@ snapshots:
     dependencies:
       '@npmcli/fs': 5.0.0
       fs-minipass: 3.0.3
-      glob: 13.0.6
+      glob: 14.0.6
       lru-cache: 11.5.3
       minipass: 7.1.3
       minipass-collect: 2.0.1
@@ -16436,9 +16333,9 @@ snapshots:
   cross-env@10.1.0:
     dependencies:
       '@epic-web/invariant': 1.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
 
-  cross-spawn@6.0.6:
+  cross-spawn@6.0.10:
     dependencies:
       nice-try: 1.0.5
       path-key: 2.0.1
@@ -16446,7 +16343,7 @@ snapshots:
       shebang-command: 1.2.0
       which: 1.3.1
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -16825,8 +16722,6 @@ snapshots:
       es-errors: 1.3.0
       gopd: 1.2.0
 
-  eastasianwidth@0.2.0: {}
-
   easy-extender@2.3.4:
     dependencies:
       lodash: 4.18.1
@@ -16844,8 +16739,6 @@ snapshots:
   emittery@0.13.1: {}
 
   emoji-regex@8.0.0: {}
-
-  emoji-regex@9.2.2: {}
 
   emojis-list@3.0.0: {}
 
@@ -16871,7 +16764,7 @@ snapshots:
       '@socket.io/component-emitter': 3.1.2
       debug: 4.4.3(supports-color@7.2.0)
       engine.io-parser: 5.2.3
-      ws: 8.21.0
+      ws: 8.23.0
       xmlhttprequest-ssl: 2.1.2
     transitivePeerDependencies:
       - bufferutil
@@ -16880,7 +16773,7 @@ snapshots:
 
   engine.io-parser@5.2.3: {}
 
-  engine.io@6.6.10:
+  engine.io@6.6.13:
     dependencies:
       '@types/cors': 2.8.19
       '@types/node': 26.6.2
@@ -16890,7 +16783,7 @@ snapshots:
       cors: 2.8.6
       debug: 4.4.3(supports-color@7.2.0)
       engine.io-parser: 5.2.3
-      ws: 8.21.0
+      ws: 8.23.0
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -17088,7 +16981,7 @@ snapshots:
       '@humanwhocodes/retry': 0.4.3
       '@types/estree': 1.0.9
       ajv: 6.15.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@7.2.0)
       escape-string-regexp: 4.0.0
       eslint-scope: 9.1.2
@@ -17104,7 +16997,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 10.2.6
+      minimatch: 11.0.10
       natural-compare: 1.4.0
       optionator: 0.9.4
     transitivePeerDependencies:
@@ -17163,7 +17056,7 @@ snapshots:
 
   execa@5.0.0:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       get-stream: 6.0.1
       human-signals: 2.1.0
       is-stream: 2.0.1
@@ -17175,7 +17068,7 @@ snapshots:
 
   execa@5.1.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       get-stream: 6.0.1
       human-signals: 2.1.0
       is-stream: 2.0.1
@@ -17364,7 +17257,7 @@ snapshots:
 
   fn.name@1.1.0: {}
 
-  follow-redirects@1.16.1(debug@4.4.3(supports-color@7.2.0)):
+  follow-redirects@1.16.2(debug@4.4.3(supports-color@7.2.0)):
     optionalDependencies:
       debug: 4.4.3(supports-color@7.2.0)
 
@@ -17374,13 +17267,8 @@ snapshots:
 
   foreground-child@2.0.0:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       signal-exit: 3.0.7
-
-  foreground-child@3.3.1:
-    dependencies:
-      cross-spawn: 7.0.6
-      signal-exit: 4.1.0
 
   fork-ts-checker-webpack-plugin@9.1.0(typescript@6.0.3)(webpack@5.111.1(@swc/core@1.16.12)(postcss@8.5.28)):
     dependencies:
@@ -17522,7 +17410,7 @@ snapshots:
 
   get-uri@6.0.5:
     dependencies:
-      basic-ftp: 6.2.1
+      basic-ftp: 6.2.4
       data-uri-to-buffer: 6.0.2
       debug: 4.4.3(supports-color@7.2.0)
     transitivePeerDependencies:
@@ -17551,29 +17439,11 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  glob@10.5.0:
+  glob@14.0.6:
     dependencies:
-      foreground-child: 3.3.1
-      jackspeak: 3.4.3
-      minimatch: 9.0.9
+      minimatch: 11.0.10
       minipass: 7.1.3
-      package-json-from-dist: 1.0.1
-      path-scurry: 1.11.1
-
-  glob@11.1.0:
-    dependencies:
-      foreground-child: 3.3.1
-      jackspeak: 4.2.3
-      minimatch: 10.2.6
-      minipass: 7.1.3
-      package-json-from-dist: 1.0.1
-      path-scurry: 2.0.2
-
-  glob@13.0.6:
-    dependencies:
-      minimatch: 10.2.5
-      minipass: 7.1.3
-      path-scurry: 2.0.2
+      path-scurry: 3.0.0
 
   glob@7.2.3:
     dependencies:
@@ -17715,7 +17585,7 @@ snapshots:
       he: 1.2.0
       param-case: 3.0.4
       relateurl: 0.2.7
-      terser: 5.51.2
+      terser: 5.51.3
 
   html-tags@5.1.0: {}
 
@@ -17781,7 +17651,7 @@ snapshots:
   http-proxy@1.18.1:
     dependencies:
       eventemitter3: 4.0.7
-      follow-redirects: 1.16.1(debug@4.4.3(supports-color@7.2.0))
+      follow-redirects: 1.16.2(debug@4.4.3(supports-color@7.2.0))
       requires-port: 1.0.0
     transitivePeerDependencies:
       - debug
@@ -17830,7 +17700,7 @@ snapshots:
 
   ignore-walk@8.0.0:
     dependencies:
-      minimatch: 10.2.6
+      minimatch: 11.0.10
 
   ignore@5.3.2: {}
 
@@ -18127,7 +17997,7 @@ snapshots:
   istanbul-lib-processinfo@2.0.3:
     dependencies:
       archy: 1.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       istanbul-lib-coverage: 3.2.2
       p-map: 3.0.0
       rimraf: 3.0.2
@@ -18159,16 +18029,6 @@ snapshots:
     dependencies:
       html-escaper: 2.0.2
       istanbul-lib-report: 3.0.1
-
-  jackspeak@3.4.3:
-    dependencies:
-      '@isaacs/cliui': 8.0.2
-    optionalDependencies:
-      '@pkgjs/parseargs': 0.11.0
-
-  jackspeak@4.2.3:
-    dependencies:
-      '@isaacs/cliui': 9.0.0
 
   jest-axe@11.0.0:
     dependencies:
@@ -18239,7 +18099,7 @@ snapshots:
       chalk: 4.1.2
       ci-info: 4.4.0
       deepmerge: 4.3.1(patch_hash=ad68dad32c78dfaf873fc5af21b7ebe06f7fb5749b9aa6da40f04889af65fbae)
-      glob: 13.0.6
+      glob: 14.0.6
       graceful-fs: 4.2.11
       jest-circus: 30.5.2
       jest-docblock: 30.5.0
@@ -18443,7 +18303,7 @@ snapshots:
       cjs-module-lexer: 2.2.1
       collect-v8-coverage: 1.0.3
       es-module-lexer: 2.3.2
-      glob: 13.0.6
+      glob: 14.0.6
       graceful-fs: 4.2.11
       jest-haste-map: 30.5.1
       jest-message-util: 30.5.1
@@ -18554,7 +18414,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  joi@17.13.8:
+  joi@17.13.9:
     dependencies:
       '@hapi/hoek': 9.3.0
       '@hapi/topo': 5.1.0
@@ -18622,7 +18482,7 @@ snapshots:
       whatwg-encoding: 3.1.1
       whatwg-mimetype: 4.0.0
       whatwg-url: 14.2.0
-      ws: 8.21.0
+      ws: 8.23.0
       xml-name-validator: 5.0.0
     transitivePeerDependencies:
       - bufferutil
@@ -18880,8 +18740,6 @@ snapshots:
 
   lru-cache@10.4.3: {}
 
-  lru-cache@11.4.0: {}
-
   lru-cache@11.5.3: {}
 
   lru-cache@5.1.1:
@@ -19036,25 +18894,14 @@ snapshots:
 
   min-indent@1.0.1: {}
 
-  minimatch@10.2.3:
+  minimatch@11.0.10:
     dependencies:
-      brace-expansion: 5.0.12
-
-  minimatch@10.2.5:
-    dependencies:
-      brace-expansion: 5.0.12
-
-  minimatch@10.2.6:
-    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12
 
   minimatch@3.1.4:
     dependencies:
       brace-expansion: 1.1.21
-
-  minimatch@9.0.9:
-    dependencies:
-      brace-expansion: 2.1.7
 
   minimist@1.2.8: {}
 
@@ -19063,7 +18910,7 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.5.0
-      terser: 5.51.2
+      terser: 5.51.3
       webpack: 5.111.1(@swc/core@1.16.12)(postcss@8.5.28)
     optionalDependencies:
       '@swc/core': 1.16.12
@@ -19296,7 +19143,7 @@ snapshots:
     dependencies:
       ansi-styles: 3.2.1
       chalk: 2.4.2
-      cross-spawn: 6.0.6
+      cross-spawn: 6.0.10
       memorystream: 0.3.1
       minimatch: 3.1.4
       pidtree: 0.3.1
@@ -19376,7 +19223,7 @@ snapshots:
       fast-wrap-ansi: 0.2.0
       figures: 3.2.0
       flat: 5.0.2
-      follow-redirects: 1.16.1(debug@4.4.3(supports-color@7.2.0))
+      follow-redirects: 1.16.2(debug@4.4.3(supports-color@7.2.0))
       form-data: 4.0.6
       fs-constants: 1.0.0
       function-bind: 1.1.2
@@ -19407,7 +19254,7 @@ snapshots:
       mime-db: 1.52.0
       mime-types: 2.1.35
       mimic-fn: 2.1.0
-      minimatch: 10.2.5
+      minimatch: 11.0.10
       minimist: 1.2.8
       ms: 2.1.3
       npm-run-path: 4.0.1
@@ -19788,14 +19635,9 @@ snapshots:
 
   path-parse@1.0.7: {}
 
-  path-scurry@1.11.1:
+  path-scurry@3.0.0:
     dependencies:
-      lru-cache: 10.4.3
-      minipass: 7.1.3
-
-  path-scurry@2.0.2:
-    dependencies:
-      lru-cache: 11.4.0
+      lru-cache: 11.5.3
       minipass: 7.1.3
 
   path-type@3.0.0:
@@ -20312,7 +20154,7 @@ snapshots:
       devtools-protocol: 0.0.1495869
       typed-query-selector: 2.12.2
       webdriver-bidi-protocol: 0.2.11
-      ws: 8.21.0
+      ws: 8.23.0
     transitivePeerDependencies:
       - bare-abort-controller
       - bare-buffer
@@ -20540,11 +20382,11 @@ snapshots:
 
   rimraf@5.0.5:
     dependencies:
-      glob: 10.5.0
+      glob: 14.0.6
 
   rimraf@6.1.3:
     dependencies:
-      glob: 13.0.6
+      glob: 14.0.6
       package-json-from-dist: 1.0.1
 
   rollup@4.59.0:
@@ -20833,7 +20675,7 @@ snapshots:
   socket.io-adapter@2.5.6:
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
-      ws: 8.21.0
+      ws: 8.23.0
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -20863,7 +20705,7 @@ snapshots:
       base64id: 2.0.0
       cors: 2.8.6
       debug: 4.4.3(supports-color@7.2.0)
-      engine.io: 6.6.10
+      engine.io: 6.6.13
       socket.io-adapter: 2.5.6
       socket.io-parser: 4.2.7
     transitivePeerDependencies:
@@ -21001,7 +20843,7 @@ snapshots:
       recast: 0.23.21
       semver: 7.8.5
       use-sync-external-store: 1.7.0(react@19.2.4)
-      ws: 8.21.0
+      ws: 8.23.0
     optionalDependencies:
       '@types/react': 19.2.14
       prettier: 3.9.9
@@ -21028,7 +20870,7 @@ snapshots:
       recast: 0.23.21
       semver: 7.8.5
       use-sync-external-store: 1.7.0(react@19.2.4)
-      ws: 8.21.0
+      ws: 8.23.0
     optionalDependencies:
       '@types/react': 19.3.0
       prettier: 3.9.9
@@ -21072,12 +20914,6 @@ snapshots:
       emoji-regex: 8.0.0
       is-fullwidth-code-point: 3.0.0
       strip-ansi: 6.0.1
-
-  string-width@5.1.2:
-    dependencies:
-      eastasianwidth: 0.2.0
-      emoji-regex: 9.2.2
-      strip-ansi: 7.2.0
 
   string-width@8.3.0:
     dependencies:
@@ -21363,19 +21199,12 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.5.0
-      terser: 5.51.2
+      terser: 5.51.3
       webpack: 5.111.1(@swc/core@1.16.12)(postcss@8.5.28)
     optionalDependencies:
       '@swc/core': 1.16.12
 
-  terser@5.46.0:
-    dependencies:
-      '@jridgewell/source-map': 0.3.6
-      acorn: 8.16.0
-      commander: 2.20.3
-      source-map-support: 0.5.21
-
-  terser@5.51.2:
+  terser@5.51.3:
     dependencies:
       '@jridgewell/source-map': 0.3.11
       acorn: 8.18.0
@@ -21391,8 +21220,8 @@ snapshots:
   test-exclude@7.0.2:
     dependencies:
       '@istanbuljs/schema': 0.1.6
-      glob: 10.5.0
-      minimatch: 10.2.6
+      glob: 14.0.6
+      minimatch: 11.0.10
 
   text-decoder@1.2.7:
     dependencies:
@@ -21747,7 +21576,7 @@ snapshots:
   wait-on@7.2.0:
     dependencies:
       axios: 1.20.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
-      joi: 17.13.8
+      joi: 17.13.9
       lodash: 4.18.1
       minimist: 1.2.8
       rxjs: 7.8.2
@@ -21777,7 +21606,7 @@ snapshots:
 
   webidl-conversions@7.0.0: {}
 
-  webpack-dev-middleware@7.4.5(webpack@5.111.1(@swc/core@1.16.12)(postcss@8.5.28)):
+  webpack-dev-middleware@7.4.6(webpack@5.111.1(@swc/core@1.16.12)(postcss@8.5.28)):
     dependencies:
       colorette: 2.0.20
       memfs: 4.79.0
@@ -21941,12 +21770,6 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
 
-  wrap-ansi@8.1.0:
-    dependencies:
-      ansi-styles: 6.2.3
-      string-width: 5.1.2
-      strip-ansi: 7.2.0
-
   wrappy@1.0.2: {}
 
   write-file-atomic@2.4.3:
@@ -21976,7 +21799,7 @@ snapshots:
     dependencies:
       signal-exit: 4.1.0
 
-  ws@8.21.0: {}
+  ws@8.23.0: {}
 
   wsl-utils@0.1.0:
     dependencies:

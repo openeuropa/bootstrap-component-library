@@ -1,0 +1,117 @@
+name: Publish npm packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: Stable publishes to latest; preview publishes to ticket-N
+        required: true
+        type: choice
+        default: preview
+        options:
+          - preview
+          - stable
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate release and run checks
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm ci
+      - name: Validate release and select npm tag
+        id: release
+        env:
+          RELEASE_TYPE: ${{ inputs.release_type }}
+        run: |
+          pnpm exec lerna list --all --json > "$RUNNER_TEMP/bcl-packages.json"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const packages = JSON.parse(fs.readFileSync(`${process.env.RUNNER_TEMP}/bcl-packages.json`, 'utf8'))
+            .filter(p => !p.private);
+          const version = JSON.parse(fs.readFileSync('lerna.json', 'utf8')).version;
+          const fail = message => { throw new Error(message); };
+          if (!packages.length || packages.some(p => p.version !== version)) {
+            fail('All publishable packages must match the version in lerna.json.');
+          }
+          if (process.env.GITHUB_REF_TYPE !== 'branch') fail('Select a branch, not a tag.');
+          let tag;
+          if (process.env.RELEASE_TYPE === 'stable') {
+            if (process.env.GITHUB_REF_NAME !== 'master') fail('Stable releases require master.');
+            if (!/^[1-9]\d*\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) {
+              fail('Stable releases require a version such as 1.18.0.');
+            }
+            tag = 'latest';
+          } else if (process.env.RELEASE_TYPE === 'preview') {
+            if (process.env.GITHUB_REF_NAME === 'master') fail('Preview releases require a feature branch.');
+            const match = /^0\.([1-9]\d*)\.([1-9]\d*)$/.exec(version);
+            if (!match || !/^(\d{8}|\d{12}|\d{14})$/.test(match[2])) {
+              fail('Preview versions must be 0.TICKET.TIMESTAMP (8, 12 or 14 timestamp digits).');
+            }
+            if (!process.env.GITHUB_REF_NAME.startsWith(`OEL-${match[1]}-`)) {
+              fail('The preview ticket must match the OEL-N- branch prefix.');
+            }
+            tag = `ticket-${match[1]}`;
+          } else {
+            fail('Unknown release type.');
+          }
+          console.log(`Publishing ${packages.length} packages at ${version} with npm tag ${tag}`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\n`);
+          NODE
+      - name: Check package metadata
+        run: node scripts/check-package-metadata.mjs
+      - name: Audit dependencies
+        run: ./scripts/audit.sh
+      - name: Build generated assets
+        run: pnpm run build:assets
+      - name: Check generated files
+        run: scripts/check-generated-files.sh
+      - name: Tests
+        run: pnpm test
+      - name: Size limit
+        run: pnpm size
+
+  publish:
+    name: Publish verified release
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm ci
+      - name: Publish using OIDC
+        env:
+          NPM_DIST_TAG: ${{ needs.validate.outputs.tag }}
+        run: pnpm run publish --yes --dist-tag "$NPM_DIST_TAG" --loglevel verbose
