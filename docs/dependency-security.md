@@ -41,7 +41,7 @@ therefore applies committed pnpm patches to the installed packages:
   CommonJS bundle and UMD bundle.
 
 Version-based scanners, including Dependabot and `pnpm audit`, still report the
-three patched findings because the package versions remain unchanged. No new
+two extract-zip findings because the package version remains unchanged. No new
 advisory suppression is added; the previous extract-zip suppression is removed.
 Replace the patches with upstream fixed releases when available. Workspace
 patches apply to this repository's pnpm installation; they do not propagate to
