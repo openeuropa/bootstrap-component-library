@@ -135,6 +135,7 @@ check_twig_templates() {
     "bcl-card-layout/card-layout.html.twig"
     "bcl-card/card.html.twig"
     "bcl-carousel/carousel.html.twig"
+    "bcl-carousel-v2/carousel.html.twig"
     "bcl-contact-form/contact-form.html.twig"
     "bcl-content-banner/content-banner.html.twig"
     "bcl-date-block/date-block.html.twig"

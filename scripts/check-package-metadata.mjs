@@ -11,16 +11,18 @@ const repositoryUrl = (repository) =>
     .replace(/\/$/, "")
     .toLowerCase();
 
-const expected = repositoryUrl(readJson("package.json").repository);
+const rootManifest = readJson("package.json");
+const expected = repositoryUrl(rootManifest.repository);
 if (!expected) {
   throw new Error("Set repository.url in the root package.json.");
 }
 
-// Without --all, Lerna lists only the non-private (published) packages.
-const packages = JSON.parse(
+// Include private packages so build tooling cannot resolve internal packages
+// from npm instead of the workspace either.
+const workspacePackages = JSON.parse(
   execFileSync(
     "pnpm",
-    ["exec", "lerna", "list", "--json", "--loglevel", "silent"],
+    ["exec", "lerna", "list", "--all", "--json", "--loglevel", "silent"],
     {
       encoding: "utf8",
     },
@@ -28,6 +30,27 @@ const packages = JSON.parse(
 );
 
 const errors = [];
+const workspaceNames = new Set(workspacePackages.map((pkg) => pkg.name));
+const manifests = [
+  rootManifest,
+  ...workspacePackages.map((pkg) => readJson(`${pkg.location}/package.json`)),
+];
+for (const manifest of manifests) {
+  for (const field of [
+    "dependencies",
+    "devDependencies",
+    "optionalDependencies",
+    "peerDependencies",
+  ]) {
+    for (const [name, range] of Object.entries(manifest[field] || {})) {
+      if (workspaceNames.has(name) && !range.startsWith("workspace:")) {
+        errors.push(`${manifest.name}: ${field}.${name} must use workspace:`);
+      }
+    }
+  }
+}
+
+const packages = workspacePackages.filter((pkg) => !pkg.private);
 for (const pkg of packages) {
   const manifest = readJson(`${pkg.location}/package.json`);
   if (repositoryUrl(manifest.repository) !== expected) {
