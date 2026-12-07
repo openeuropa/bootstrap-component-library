@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.18.0 (2026-12-07)
+
+#### :nail_care: Enhancement
+* [#808](https://github.com/openeuropa/bootstrap-component-library/pull/808) OEL-5284: Added threads icon. ([@tibi2303](https://github.com/tibi2303))
+* [#806](https://github.com/openeuropa/bootstrap-component-library/pull/806) OEL-5080: Improve badge sizing, interactive states and focus indicators. ([@tibi2303](https://github.com/tibi2303))
+* [#803](https://github.com/openeuropa/bootstrap-component-library/pull/803) OEL-5157: Place banner and featured media copyright directly below images. ([@tibi2303](https://github.com/tibi2303))
+
+#### :house: Internal
+* [#814](https://github.com/openeuropa/bootstrap-component-library/pull/814) OEL-5308: Fix vulnerable packages ([@piotrsmykaj](https://github.com/piotrsmykaj))
+* [#813](https://github.com/openeuropa/bootstrap-component-library/pull/813) OEL-5286: Fix repository metadata for npm provenance. ([@tibi2303](https://github.com/tibi2303))
+* [#811](https://github.com/openeuropa/bootstrap-component-library/pull/811) OEL-5286: Add npm trusted publishing workflow. ([@tibi2303](https://github.com/tibi2303))
+* [#807](https://github.com/openeuropa/bootstrap-component-library/pull/807) OEL-5206: Align browserslist to Bootstrap 5.3 list ([@piotrsmykaj](https://github.com/piotrsmykaj))
+
+#### Committers: 2
+- Dumitru Tiberiu-Andrei ([@tibi2303](https://github.com/tibi2303))
+- Piotr Smykaj ([@piotrsmykaj](https://github.com/piotrsmykaj))
+
 ## 1.17.1 (2026-10-28)
 
 #### :house: Internal
