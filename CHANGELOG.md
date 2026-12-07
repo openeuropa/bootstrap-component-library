@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.18.1 (2026-12-07)
+
+#### :house: Internal
+* [#816](https://github.com/openeuropa/bootstrap-component-library/pull/816) OEL-5286: Build BCL packages from workspace dependencies. ([@tibi2303](https://github.com/tibi2303))
+
+#### Committers: 1
+- Dumitru Tiberiu-Andrei ([@tibi2303](https://github.com/tibi2303))
+
 ## 1.18.0 (2026-12-07)
 
 #### :nail_care: Enhancement
