@@ -18,6 +18,63 @@ const render = (params) => renderTwigFileAsNode(template, params);
 expect.extend(toHaveNoViolations);
 
 describe("OE - File", () => {
+  test("renders metadata without a language or translations", async () => {
+    const node = await render({
+      ...demoData,
+      language: "",
+      language_code: "",
+      translation: {},
+    });
+
+    expect(node.querySelector(".bcl-file").textContent).toContain(
+      "(PDF - 16.2 MB)",
+    );
+    expect(node.textContent).toContain("First published: 01/12/2022");
+    expect(node.textContent).toContain("Last updated: 01/09/2023");
+    expect(node.querySelector("button")).toBeNull();
+    expect(node.querySelectorAll("a")).toHaveLength(1);
+  });
+
+  test("allows the title to link separately from the language download", async () => {
+    const node = await render({
+      ...demoData,
+      item_title_link: { path: "/document-details" },
+    });
+    const links = node.querySelectorAll("a");
+
+    expect(links[0].getAttribute("href")).toBe("/document-details");
+    expect(links[1].getAttribute("href")).toBe(demoData.download.path);
+    expect(links[1].textContent).toBe("English");
+    expect(links[1].hasAttribute("download")).toBe(true);
+  });
+
+  test("connects both translation controls to the same panel", async () => {
+    const node = await render(demoData);
+    const buttons = node.querySelectorAll("button");
+
+    expect(buttons).toHaveLength(2);
+    for (const button of buttons) {
+      expect(button.getAttribute("aria-controls")).toBe("language-dropdown");
+      expect(button.getAttribute("data-bs-target")).toBe("#language-dropdown");
+      expect(button.getAttribute("aria-expanded")).toBe("false");
+    }
+    expect(node.querySelector(".collapse a").textContent).toBe("български");
+    expect(buttons[0].textContent).toContain("Available translations: (1)");
+  });
+
+  test("omits empty optional metadata and translation controls", async () => {
+    const node = await render({
+      item_title: "Document",
+      download: { path: "/document.pdf" },
+      translation: { items: [] },
+    });
+
+    expect(node.textContent).not.toContain("Reference number:");
+    expect(node.textContent).not.toContain("First published:");
+    expect(node.textContent).not.toContain("Last updated:");
+    expect(node.querySelector("button")).toBeNull();
+  });
+
   test(`renders correctly`, () => {
     expect.assertions(1);
     return expect(render(demoData)).resolves.toMatchSnapshot();

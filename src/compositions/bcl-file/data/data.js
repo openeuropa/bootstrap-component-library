@@ -1,57 +1,35 @@
 module.exports = {
-  item_title: "File title",
+  item_title:
+    "European Medicines Agency (EMA) stakeholder relations management framework",
+  text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut ex tristique, dignissim sem ac, bibendum est. Sed vehicula lorem non nunc tincidunt hendrerit. Nunc tristique ante et fringilla fermentum.",
+  reference_number: "EMA/48651/2016",
   language: "English",
-  meta: "(16.2 MB - PDF)",
+  language_code: "en",
+  meta: "(PDF - 16.2 MB)",
+  first_published: "01/12/2022",
+  last_updated: "01/09/2023",
   icon_path: "/icons.svg",
   download: {
     label: "Download",
     path: "/example.html",
   },
   icon: {
-    name: "file-pdf-fill",
-    size: "xl",
+    name: "filetype-pdf",
+    size: "m",
   },
   translation: {
-    alignment: "center",
     id: "language-dropdown",
-    label: {
-      label: "Other languages (3)",
-      icon_position: "after",
-      icon: {
-        name: "caret-down-fill",
-        path: "/icons.svg",
-        size: "2xs",
-      },
-    },
     items: [
       {
         language: "български",
-        meta: "(16.2 MB - PDF)",
-        download: {
-          label: "Download",
-          path: "http://www.africau.edu/images/default/sample.pdf",
-        },
-      },
-      {
-        language: "Español",
-        meta: "(16.2 MB - PDF)",
+        language_code: "bg",
+        meta: "(PDF - 16.2 MB)",
+        first_published: "01/12/2022",
+        last_updated: "01/09/2023",
         download: {
           label: "Download",
           path: "/example.html",
         },
-      },
-      {
-        language: "Français",
-        meta: "(16.2 MB - PDF)",
-        download: {
-          label: "Download",
-          path: "/example.html",
-        },
-      },
-      {
-        type: "content",
-        content:
-          "<p class='mb-2'>Looking for another language which is not on the list? </p><a href='/example.html' class='d-block'>Find out why.</a>",
       },
     ],
   },

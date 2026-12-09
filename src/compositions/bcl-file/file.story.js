@@ -45,3 +45,14 @@ export const Card = (args) => file(applyArgs(demoCardData, args));
 
 Card.args = getArgs();
 Card.argTypes = getArgTypes();
+
+export const WithoutLanguage = (args) =>
+  file(
+    applyArgs(
+      { ...demoData, language: "", language_code: "", translation: {} },
+      args,
+    ),
+  );
+
+WithoutLanguage.args = getArgs();
+WithoutLanguage.argTypes = getArgTypes();

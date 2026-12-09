@@ -1,0 +1,16 @@
+{# Both controls target the same Bootstrap collapse panel. #}
+<div class="border-top border-dark border-opacity-75 p-3 d-grid d-md-block">{# -#}
+  <button class="btn btn-primary d-inline-flex align-items-center justify-content-between gap-3"
+    type="button" data-bs-toggle="collapse" data-bs-target="#{{ id }}"
+    aria-controls="{{ id }}" aria-expanded="false">{# -#}
+    <span class="text-not-collapsed">{{ label }}</span>{# -#}
+    <span class="text-collapsed">{{ expanded_label }}</span>{# -#}
+    <span aria-hidden="true">{# -#}
+      {%- include '@oe-bcl/bcl-icon/icon.html.twig' with {
+        name: bottom|default(false) ? 'chevron-up' : 'chevron-down',
+        size: 'xs', path: icon_path,
+      } only -%}
+    </span>{# -#}
+  </button>{# -#}
+</div>{# -#}
+{#--#}
