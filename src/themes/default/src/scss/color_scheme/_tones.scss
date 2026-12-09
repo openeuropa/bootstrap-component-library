@@ -1,34 +1,204 @@
 @use "sass:color";
 @use "sass:list";
+@use "sass:map";
 @use "sass:math";
+@use "sass:meta";
+@use "sass:string";
 // Color scheme - Tones
 
-// Tone name => OKLCH lightness. Empty map: no tone is generated.
+// Tone name => OKLCH lightness, or a map of settings (see builder/README.md).
+// Empty map: no tone is generated.
 $color-scheme-tones: () !default;
 
 // Scheme keys without tones.
 $color-scheme-tones-exclude: "text", "background" !default;
 
-// Returns the color with a new OKLCH lightness, mapped into sRGB.
-@function tone-color($color, $lightness) {
-  $tone: color.to-gamut(
-    color.change($color, $lightness: $lightness, $space: oklch),
-    $space: rgb,
-    $method: local-minde
-  );
+// Default gamut mapping method: local-minde or clip.
+$color-scheme-tones-gamut-method: local-minde !default;
 
-  @return rgb(
-    math.round(color.channel($tone, "red", $space: rgb)),
-    math.round(color.channel($tone, "green", $space: rgb)),
-    math.round(color.channel($tone, "blue", $space: rgb))
-  );
+// Preset: Figma plugin "OpenEuropa Colour System" (OKLCH).
+$color-scheme-tones-oe-oklch: (
+  "darker-50": (
+    "lightness": 13%,
+    "chroma": 85%,
+    "method": clip,
+  ),
+  "darker-25": (
+    "lightness": 18%,
+    "chroma": 87%,
+    "method": clip,
+  ),
+  "darker-20": (
+    "lightness": 23%,
+    "chroma": 87%,
+    "method": clip,
+  ),
+  "darker-15": (
+    "lightness": 30%,
+    "chroma": 86%,
+    "method": clip,
+  ),
+  "darker-10": (
+    "lightness": 35%,
+    "chroma": 80%,
+    "method": clip,
+  ),
+  "darker-5": (
+    "lightness": 43%,
+    "chroma": 73%,
+    "method": clip,
+  ),
+  "lighter-15": (
+    "lightness": 48%,
+    "chroma": 65%,
+    "method": clip,
+  ),
+  "lighter-20": (
+    "lightness": 55%,
+    "chroma": 103%,
+    "method": clip,
+  ),
+  "lighter-25": (
+    "lightness": 65%,
+    "chroma": 60%,
+    "method": clip,
+  ),
+  "lighter-50": (
+    "lightness": 75%,
+    "chroma": 78%,
+    "method": clip,
+  ),
+  "lighter-70": (
+    "lightness": 85%,
+    "chroma": 87%,
+    "method": clip,
+  ),
+  "lighter-80": (
+    "lightness": 93%,
+    "chroma": 87%,
+    "method": clip,
+  ),
+  "lighter-90": (
+    "lightness": 97%,
+    "chroma": 87%,
+    "method": clip,
+  ),
+);
+
+// Preset: same tone names, mix with black ("shade") or white ("tint").
+$color-scheme-tones-oe-mix: (
+  "darker-50": (
+    "shade": 50%,
+  ),
+  "darker-25": (
+    "shade": 25%,
+  ),
+  "darker-20": (
+    "shade": 20%,
+  ),
+  "darker-15": (
+    "shade": 15%,
+  ),
+  "darker-10": (
+    "shade": 10%,
+  ),
+  "darker-5": (
+    "shade": 5%,
+  ),
+  "lighter-15": (
+    "tint": 15%,
+  ),
+  "lighter-20": (
+    "tint": 20%,
+  ),
+  "lighter-25": (
+    "tint": 25%,
+  ),
+  "lighter-50": (
+    "tint": 50%,
+  ),
+  "lighter-70": (
+    "tint": 70%,
+  ),
+  "lighter-80": (
+    "tint": 80%,
+  ),
+  "lighter-90": (
+    "tint": 90%,
+  ),
+);
+
+// Returns a channel (0-255) as 2 hex digits.
+@function tone-hex-channel($value) {
+  $digits: "0123456789abcdef";
+  $high: math.floor(math.div($value, 16));
+  $low: $value - $high * 16;
+
+  @return string.slice($digits, $high + 1, $high + 1) +
+    string.slice($digits, $low + 1, $low + 1);
+}
+
+// Returns the color with the tone settings applied, mapped into sRGB.
+@function tone-color($color, $settings) {
+  @if meta.type-of($settings) != "map" {
+    $settings: (
+      "lightness": $settings,
+    );
+  }
+
+  $tint: map.get($settings, "tint");
+  $shade: map.get($settings, "shade");
+  $tone: $color;
+
+  @if $tint {
+    $tone: color.mix(#fff, $color, $tint, $method: rgb);
+  } @else if $shade {
+    $tone: color.mix(#000, $color, $shade, $method: rgb);
+  } @else {
+    $tone: color.change(
+      $color,
+      $lightness: map.get($settings, "lightness"),
+      $space: oklch
+    );
+    $chroma: map.get($settings, "chroma");
+    $hue: map.get($settings, "hue");
+
+    // A percentage is a part of the color chroma, a number sets it.
+    @if $chroma and math.unit($chroma) == "%" {
+      $base-chroma: color.channel($color, "chroma", $space: oklch);
+      $tone: color.change(
+        $tone,
+        $chroma: $base-chroma * math.div($chroma, 100%),
+        $space: oklch
+      );
+    } @else if $chroma {
+      $tone: color.change($tone, $chroma: $chroma, $space: oklch);
+    }
+    @if $hue {
+      $tone: color.change($tone, $hue: $hue, $space: oklch);
+    }
+
+    $tone: color.to-gamut(
+      $tone,
+      $space: rgb,
+      $method: map.get($settings, "method") or $color-scheme-tones-gamut-method
+    );
+  }
+
+  $hex: "#";
+  @each $channel in "red", "green", "blue" {
+    $hex: $hex +
+      tone-hex-channel(math.round(color.channel($tone, $channel, $space: rgb)));
+  }
+
+  @return string.unquote($hex);
 }
 
 @mixin generate-tones($colors) {
   @each $color, $value in $colors {
     @if not list.index($color-scheme-tones-exclude, $color) {
-      @each $tone, $lightness in $color-scheme-tones {
-        --#{$prefix}#{$color}-#{$tone}: #{tone-color($value, $lightness)};
+      @each $tone, $settings in $color-scheme-tones {
+        --#{$prefix}#{$color}-#{$tone}: #{tone-color($value, $settings)};
       }
     }
   }
