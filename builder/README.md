@@ -198,13 +198,13 @@ NPM:
 - npm install @openeuropa/bcl-theme-default --save
 
 Step 2:
-Add the following bcl-builder.config.js file:
+Add the `colorScheme` script to your `bcl-builder.config.js` file:
 
 ```javascript
   colorScheme: [
     {
-      entry: path.resolve(outputFolder, "path to the color-scheme scss file"),
-      dest: path.resolve(outputFolder, "compiled "),
+      entry: path.resolve(outputFolder, "src/scss/color-scheme-variables.scss"),
+      dest: path.resolve(outputFolder, "css/color-scheme.min.css"),
       options: {
         includePaths,
         minify: true,
@@ -220,6 +220,32 @@ Add in your package.json the following command:
 ```javascript
   "build:color-scheme": "bcl-builder color-scheme",
 ```
+
+Step 4:
+In your project, create the `src/scss/color-scheme-variables.scss` file (the `entry` above). Set only the main colors of the design and a tone preset (see [Color tones](#color-tones)):
+
+```scss
+$colors-schemes: (
+  "my-site": (
+    "primary": #004494,
+    "secondary": #8dc63f,
+    "info": #5da9dd,
+    "success": #09854c,
+    "warning": #ffba07,
+    "danger": #a51f2c,
+  ),
+);
+
+$color-scheme-tones: $color-scheme-tones-oe-mix;
+```
+
+Nothing else is needed. `css/color-scheme.min.css` then gives, on the `.my-site` class, for each color (`primary`, `secondary`...):
+
+- `--bs-primary-rgb`;
+- the tones, `--bs-primary-darker-50` to `--bs-primary-darker-5` and `--bs-primary-lighter-15` to `--bs-primary-lighter-90`;
+- the colors of buttons, alerts, badges, list groups and the `bg-*`, `text-bg-*`, `link-*` utilities.
+
+Use these variables in the project styles, instead of a custom tone scale.
 
 Note: We are using ([npm-run-all package](https://www.npmjs.com/package/npm-run-all)) in BCL in order for all scripts for bcl-builder to be run at once:
 Example:
