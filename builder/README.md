@@ -163,13 +163,19 @@ $color-scheme-tones: (
 
 ##### Presets
 
-Two presets give the OpenEuropa design tone scale (`darker-50` to `darker-5`, then `lighter-15` to `lighter-90`) from the scheme colors only:
+Two presets give the OpenEuropa design tone scale (`darker-50` to `darker-5`, then `lighter-15` to `lighter-90`) from the scheme colors only.
+The Figma tone labels give the names: `+50` is `darker-50`, `-90` is `lighter-90`.
 
-- `$color-scheme-tones-oe-oklch`: same as the Figma plugin "OpenEuropa Colour System" (OKLCH). Some values can differ by a few units from Figma, the difference is not visible.
-- `$color-scheme-tones-oe-mix`: mix with white / black. `lighter-90` is the color with 90% white, `darker-50` with 50% black.
+- `$color-scheme-tones-oe-mix`: mix with white / black, like Bootstrap. `lighter-90` is the color with 90% white, `darker-50` with 50% black.
+- `$color-scheme-tones-oe-oklch`: the rule of the Figma plugin "OpenEuropa Colour System" (OKLCH). Some values can differ by a few units from Figma, the difference is not visible.
+
+The two presets give different values. To choose, compare one tone with the Figma palette, for example `lighter-90` of the primary color:
+
+- primary `#004494`, `oe-mix` gives `lighter-90: #e6ecf4`;
+- primary `#004494`, `oe-oklch` gives `lighter-90: #bff8ff`.
 
 ```scss
-$color-scheme-tones: $color-scheme-tones-oe-oklch;
+$color-scheme-tones: $color-scheme-tones-oe-mix;
 ```
 
 Requirement: Sass >= 1.79 (color spaces).
@@ -180,7 +186,7 @@ Requirement: Sass >= 1.79 (color spaces).
 - BCL-Bootstrap version >= 1.2.1
 - BCL-Theme-Default >= 1.2.1
 
-### Setup Color Schema
+### Setup Color Scheme
 
 Step 1:
 Depending on your package manager:
@@ -198,31 +204,48 @@ NPM:
 - npm install @openeuropa/bcl-theme-default --save
 
 Step 2:
-Add the `colorScheme` script to your `bcl-builder.config.js` file:
+Create a `bcl-builder.config.js` file at the root of your project (or add the `colorScheme` key to your existing one):
 
 ```javascript
+const path = require("path");
+
+module.exports = {
   colorScheme: [
     {
-      entry: path.resolve(outputFolder, "src/scss/color-scheme-variables.scss"),
-      dest: path.resolve(outputFolder, "css/color-scheme.min.css"),
+      entry: path.resolve(__dirname, "src/scss/color-scheme-variables.scss"),
+      dest: path.resolve(__dirname, "css/color-scheme.min.css"),
       options: {
-        includePaths,
+        // Folders where @openeuropa/bcl-bootstrap and
+        // @openeuropa/bcl-theme-default are installed.
+        includePaths: [path.resolve(__dirname, "node_modules")],
         minify: true,
         sourceMap: "file",
+        // Hides the Sass warnings of the Bootstrap sources.
+        silenceDeprecations: [
+          "legacy-js-api",
+          "import",
+          "color-functions",
+          "if-function",
+          "global-builtin",
+        ],
       },
     },
   ],
+};
 ```
 
-Step 3:
-Add in your package.json the following command:
+If the build says "Could not resolve the default theme color-scheme sources.", check `includePaths`.
 
-```javascript
-  "build:color-scheme": "bcl-builder color-scheme",
+Step 3:
+Add this command in the `scripts` part of your `package.json`, then run `npm run build:color-scheme` (or `pnpm build:color-scheme`):
+
+```json
+"build:color-scheme": "bcl-builder color-scheme"
 ```
 
 Step 4:
-In your project, create the `src/scss/color-scheme-variables.scss` file (the `entry` above). Set only the main colors of the design and a tone preset (see [Color tones](#color-tones)):
+In your project, create the `src/scss/color-scheme-variables.scss` file (the `entry` above). Set only the main colors of the design and a tone preset (see [Presets](#presets)).
+Do not import anything: the builder loads Bootstrap, the BCL color scheme and the presets before this file.
 
 ```scss
 $colors-schemes: (
@@ -239,12 +262,13 @@ $colors-schemes: (
 $color-scheme-tones: $color-scheme-tones-oe-mix;
 ```
 
-Nothing else is needed. `css/color-scheme.min.css` then gives, on the `.my-site` class, for each color (`primary`, `secondary`...):
+Nothing else is needed. `css/color-scheme.min.css` then gives, on the `.my-site` class (the scheme name), for each color (`primary`, `secondary`...):
 
 - `--bs-primary-rgb`;
 - the tones, `--bs-primary-darker-50` to `--bs-primary-darker-5` and `--bs-primary-lighter-15` to `--bs-primary-lighter-90`;
 - the colors of buttons, alerts, badges, list groups and the `bg-*`, `text-bg-*`, `link-*` utilities.
 
+Load this file after the BCL styles. The colors apply inside the elements with the `my-site` class.
 Use these variables in the project styles, instead of a custom tone scale.
 
 Note: We are using ([npm-run-all package](https://www.npmjs.com/package/npm-run-all)) in BCL in order for all scripts for bcl-builder to be run at once:

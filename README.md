@@ -87,7 +87,7 @@ See [builder/README.md](builder/README.md) for all the scripts and options.
 To use the colors of a project design, set only its main colors (primary,
 secondary...) in one scss file. The `color-scheme` script then generates the
 CSS variables, the tones (`--bs-primary-lighter-90`...) and the component
-colors. See [Setup Color Schema](builder/README.md#setup-color-schema).
+colors. See [Setup Color Scheme](builder/README.md#setup-color-scheme).
 
 ### Anatomy of a theme package
 
