@@ -3,7 +3,7 @@ const { getDummyText } = require("@openeuropa/bcl-data-utils");
 module.exports = {
   variant: "card",
   item_title: "Document title",
-  text: getDummyText(1),
+  text: getDummyText(1).trim(),
   content:
     "<span class='text-muted d-inline-block me-3 mb-2 mb-md-0 text-nowrap'>Article</span><span class='text-muted d-inline-block me-3 text-nowrap'>Published : 3 September 2022</span>",
   icon_path: "/icons.svg",
@@ -44,7 +44,7 @@ module.exports = {
     items: [
       {
         title: "File title FR",
-        description: getDummyText(),
+        description: getDummyText().trim(),
         language: "Français",
         meta: "(16.2 MB - PDF)",
         download: {
@@ -54,7 +54,7 @@ module.exports = {
       },
       {
         title: "File title ES",
-        description: getDummyText(2),
+        description: getDummyText(2).replaceAll(" <br>", "<br>").trim(),
         language: "Español",
         meta: "(16.2 MB - PDF)",
         download: {
@@ -64,7 +64,7 @@ module.exports = {
       },
       {
         title: "File title BG",
-        description: getDummyText(),
+        description: getDummyText().trim(),
         language: "български",
         meta: "(16.2 MB - PDF)",
         download: {
@@ -75,7 +75,7 @@ module.exports = {
       {
         type: "content",
         content:
-          "<p class='mb-2 d-inline-block me-2'>Looking for another language which is not on the list? </p><a href='/example.html'>Find out why.</a>",
+          "<p class='mb-2 d-inline-block me-2'>Looking for another language which is not on the list?</p><a href='/example.html'>Find out why.</a>",
       },
     ],
   },

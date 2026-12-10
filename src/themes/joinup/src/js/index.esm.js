@@ -25,6 +25,7 @@ import Tab from "@openeuropa/bcl-bootstrap/js/src/tab";
 import Toast from "@openeuropa/bcl-bootstrap/js/src/toast";
 import Tooltip from "@openeuropa/bcl-bootstrap/js/src/tooltip";
 import Header from "@openeuropa/bcl-theme-default/src/js/header/header";
+import "@openeuropa/bcl-theme-default/src/js/file/file";
 
 export {
   Alert,

@@ -2,6 +2,7 @@ import { correctPaths, getTitleControls } from "@openeuropa/bcl-story-utils";
 
 import file from "@openeuropa/bcl-file/file.html.twig";
 import demoData from "@openeuropa/bcl-file/data/data.js";
+import legacyData from "@openeuropa/bcl-file/data/data--legacy";
 import demoCardData from "@openeuropa/bcl-file/data/data--card";
 
 const getArgs = () => ({
@@ -45,3 +46,25 @@ export const Card = (args) => file(applyArgs(demoCardData, args));
 
 Card.args = getArgs();
 Card.argTypes = getArgTypes();
+
+export const WithoutLanguage = (args) =>
+  file(
+    applyArgs(
+      {
+        ...demoData,
+        language: "",
+        language_code: "",
+        download: { ...demoData.download, label: "" },
+        translation: {},
+      },
+      args,
+    ),
+  );
+
+WithoutLanguage.args = getArgs();
+WithoutLanguage.argTypes = getArgTypes();
+
+export const LegacyParameters = (args) => file(applyArgs(legacyData, args));
+
+LegacyParameters.args = getArgs();
+LegacyParameters.argTypes = getArgTypes();

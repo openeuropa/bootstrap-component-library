@@ -25,6 +25,7 @@ import AccordionToggle from "./accordion-toggle/accordion-toggle";
 import Gallery from "./gallery/gallery";
 import AccessibleToggle from "./accessible-toggle/accessible-toggle";
 import Header from "./header/header";
+import "./file/file";
 
 export default {
   Alert,

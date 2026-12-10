@@ -1,93 +1,50 @@
-{# Parameters:
-  - id (string) (default: language-dropdown-random(10000))
-  - label (string) (default: '')
-  - icon_path (string) (default: '')
-  - items (string) (default: [])
-    format: [
-      {
-        extension: '',
-        language: '',
-        size: '',
-        download: {}, - link Object
-      },
-    ]
+{#
+  Parameters:
+  - id (string): unique collapse ID; generated when omitted.
+  - label (link object): collapsed button label. The link object's
+    icon, icon_position and attributes are also supported.
+  - expanded_label (string): optional expanded button label. Falls back to
+    the supplied collapsed label, so existing translated labels stay translated.
+  - icon_path (string).
+  - items (array): language, language_code, meta, download, first_published,
+    last_updated, first_published_label, last_updated_label; optional title and
+    description. Items with type: content render their content markup.
+  - attributes (Drupal attributes).
 #}
-
-{%- set _id = id|default('language-dropdown' ~ random(10000)) %}
-{% set _label = label|default('') %}
-{% set _icon_path = icon_path|default('') %}
-{% set _items = items|default([]) %}
-
-{%- if attributes is empty %}
-  {%- set attributes = create_attribute() %}
-{% endif %}
-
-{%- set attributes = attributes.addClass(['bg-lighter', 'py-3', 'px-4', 'border-top']) -%}
-
-<div
-  {{ attributes }}>{# -#}
-  <div class="text-end text-md-center">
-    {%- include '@oe-bcl/bcl-link/link.html.twig' with _label|merge({
-      path: '#' ~ _id,
-      attributes: create_attribute()
-                  .addClass(['standalone'])
-                  .setAttribute('aria-controls', _id)
-                  .setAttribute('data-bs-toggle', 'collapse')
-                  .setAttribute('aria-expanded', 'false')
-                  .setAttribute('role', 'button'),
-    }) only -%}
-  </div>
-  {%- if _items is not empty and _items is iterable -%}
-  <div class="collapse" id="{{ _id }}">
-    {%- for _item in _items %}
-      {%- set _item_classes = loop.last ? 'pt-3' : 'py-3 border-bottom' -%}
-      <div class="{{ _item_classes }}">
-      {%- if _item.type == 'content' %}
-        {{- _item.content }}
-      {%- else -%}
-        <div class="row">{# -#}
-          <div class="col-12 col-md-9">
-            {%- if _item.title is not empty -%}
-              <p class="fw-bold m-0">{{ _item.title }}</p>
-            {%- endif %}
-            {%- if _item.description is not empty -%}
-              <p class="m-0">{{ _item.description }}</p>
-            {%- endif %}
-            {%- if _item.language is not empty or _item.meta is not empty -%}
-            <small class="fw-bold m-0">
-              {%- if _item.language is not empty -%}
-                {{- _item.language -}}
-              {%- endif -%}
-              {%- if _item.meta is not empty -%}
-                <span class="fw-normal">
-                  {{- ' ' ~ _item.meta -}}
-                </span>
-              {%- endif -%}
-            </small>
-            {%- endif -%}
-          </div>{# -#}
-          <div class="col-12 col-md-3 align-self-end text-md-end">
-          {%- set download_attributes = create_attribute()
-                                      .setAttribute('download', true)
-                                      .setAttribute('target', '_blank')
-                                      .addClass(['d-block', 'standalone', 'mt-1'])
-          %}
-          {%- set _download_item = _item.download|merge({
-            icon_position: "after",
-            icon: {
-              name: "download",
-              size: "fluid",
-              path: _icon_path,
-            }|merge(_item.download.icon|default({})),
-            attributes: download_attributes.merge(_item.download.attributes|default(create_attribute()))
-          }) %}
-          {%- include '@oe-bcl/bcl-link/link.html.twig' with _download_item only -%}
-          </div>{# -#}
-        </div>
-      {%- endif -%}
-      </div>
-    {%- endfor -%}
-  </div>
+{%- set _id = id|default('language-dropdown-' ~ random(10000)) -%}
+{%- set _items = items|default([]) -%}
+{%- set _count = 0 -%}
+{%- for _item in _items -%}
+  {%- if _item.type|default('') != 'content' -%}
+    {%- set _count = _count + 1 -%}
   {%- endif -%}
-</div>
+{%- endfor -%}
+{%- set _label_options = label|default({}) -%}
+{%- set _label = _label_options.label|default('Available translations: (' ~ _count ~ ')') -%}
+{%- set _expanded_label = expanded_label|default(_label_options.label|default('Close translations: (' ~ _count ~ ')')) -%}
+{%- set _icon_path = icon_path|default('') -%}
+
+{%- if attributes is empty -%}
+  {%- set attributes = create_attribute() -%}
+{%- endif -%}
+
+{%- if _items is not empty -%}
+  <div {{ attributes }}>{# -#}
+    {%- include '@oe-bcl/bcl-file/file-translations-toggle.html.twig' with {
+      id: _id, label: _label, expanded_label: _expanded_label, icon_path: _icon_path, options: _label_options,
+    } only -%}
+    <div class="collapse" id="{{ _id }}">{# -#}
+      {%- for _item in _items -%}
+        {%- if _item.type|default('') == 'content' -%}
+          <div class="border-top border-dark border-opacity-75 px-3 py-2">{{ _item.content }}</div>{# -#}
+        {%- else -%}
+          {%- include '@oe-bcl/bcl-file/file-details.html.twig' with _item|merge({icon_path: _icon_path}) only -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- include '@oe-bcl/bcl-file/file-translations-toggle.html.twig' with {
+        id: _id, label: _label, expanded_label: _expanded_label, icon_path: _icon_path, options: _label_options, bottom: true,
+      } only -%}
+    </div>{# -#}
+  </div>{# -#}
+{%- endif -%}
 {#--#}

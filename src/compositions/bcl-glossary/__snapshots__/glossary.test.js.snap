@@ -1214,230 +1214,200 @@ exports[`OE - Glossary detail renders correctly 1`] = `
           </h2>
           <div>
             <div
-              class="bcl-file border rounded"
+              class="bcl-file border border-2 border-dark rounded"
             >
               <div
-                class="px-3-5 py-3"
+                class="p-3 d-md-flex gap-3"
               >
                 <div
-                  class="d-md-flex"
+                  class="flex-shrink-0 mb-2 mb-md-0"
                 >
-                  <div
-                    class="pe-2 pb-2"
+                  <svg
+                    aria-hidden="true"
+                    class="icon--file bi icon--m"
                   >
-                    <svg
-                      class="mt-1 icon--file bi icon--xl"
-                    >
-                      <use
-                        xlink:href="/icons.svg#file-pdf-fill"
-                      />
-                    </svg>
-                  </div>
-                  <div
-                    class="d-md-flex flex-grow-1"
+                    <use
+                      xlink:href="/icons.svg#filetype-pdf"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="flex-grow-1"
+                >
+                  <p
+                    class="fw-bold mb-2"
                   >
-                    <div
-                      class="flex-grow-1"
-                    >
-                      <p
-                        class="fw-medium m-0 fs-5"
-                      >
-                        File title
-                      </p>
-                      <small
-                        class="fw-medium m-0"
-                      >
-                        English
-                        <span
-                          class="fw-normal"
-                        >
-                           (16.2 MB - PDF)
-                        </span>
-                      </small>
-                    </div>
                     <a
-                      class="standalone align-self-center d-inline-block mt-1 mt-md-0 flex-shrink-0"
                       download
                       href="/example.html"
                       target="_blank"
                     >
-                      Download
-                      <svg
-                        class="ms-2-5 bi icon--fluid"
-                      >
-                        <use
-                          xlink:href="/icons.svg#download"
-                        />
-                      </svg>
+                      European Medicines Agency (EMA) stakeholder relations management framework
                     </a>
-                  </div>
+                  </p>
+                  <p
+                    class="mb-3"
+                  >
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut ex tristique, dignissim sem ac, bibendum est. Sed vehicula lorem non nunc tincidunt hendrerit. Nunc tristique ante et fringilla fermentum.
+                  </p>
+                  <p
+                    class="text-muted mb-0"
+                  >
+                    <strong>
+                      Reference number:
+                    </strong>
+                     EMA/48651/2016
+                  </p>
                 </div>
               </div>
               <div
-                class="bg-lighter py-3 px-4 border-top"
+                class="border-top border-dark border-opacity-75 px-3 py-2"
               >
                 <div
-                  class="text-end text-md-center"
+                  class="d-flex flex-wrap align-items-baseline gap-2"
                 >
                   <a
+                    class="fw-bold"
+                    download
+                    href="/example.html"
+                    target="_blank"
+                  >
+                    English
+                  </a>
+                  <span>
+                    (en)
+                  </span>
+                  <span>
+                    (PDF - 16.2 MB)
+                  </span>
+                </div>
+                <div
+                  class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
+                >
+                  <span>
+                    <strong>
+                      First published:
+                    </strong>
+                     01/12/2022
+                  </span>
+                  <span>
+                    <strong>
+                      Last updated:
+                    </strong>
+                     01/09/2023
+                  </span>
+                </div>
+              </div>
+              <div>
+                <div
+                  class="border-top border-dark border-opacity-75 p-3 d-grid d-md-block"
+                >
+                  <button
                     aria-controls="language-dropdown"
                     aria-expanded="false"
-                    class="standalone"
+                    class="btn btn-primary d-inline-flex align-items-center justify-content-between gap-3"
+                    data-bs-target="#language-dropdown"
                     data-bs-toggle="collapse"
-                    href="#language-dropdown"
-                    role="button"
+                    type="button"
                   >
-                    Other languages (3)
-                    <svg
-                      class="ms-2-5 bi icon--2xs"
+                    <span
+                      class="text-not-collapsed"
                     >
-                      <use
-                        xlink:href="/icons.svg#caret-down-fill"
-                      />
-                    </svg>
-                  </a>
+                      Available translations: (1)
+                    </span>
+                    <span
+                      class="text-collapsed"
+                    >
+                      Close translations: (1)
+                    </span>
+                    <span
+                      aria-hidden="true"
+                    >
+                      <svg
+                        class="bi icon--xs"
+                      >
+                        <use
+                          xlink:href="/icons.svg#chevron-down"
+                        />
+                      </svg>
+                    </span>
+                  </button>
                 </div>
                 <div
                   class="collapse"
                   id="language-dropdown"
                 >
                   <div
-                    class="py-3 border-bottom"
+                    class="border-top border-dark border-opacity-75 px-3 py-2"
                   >
                     <div
-                      class="row"
+                      class="d-flex flex-wrap align-items-baseline gap-2"
                     >
-                      <div
-                        class="col-12 col-md-9"
+                      <a
+                        class="fw-bold"
+                        download
+                        href="/example.html"
+                        target="_blank"
                       >
-                        <small
-                          class="fw-bold m-0"
-                        >
-                          български
-                          <span
-                            class="fw-normal"
-                          >
-                             (16.2 MB - PDF)
-                          </span>
-                        </small>
-                      </div>
-                      <div
-                        class="col-12 col-md-3 align-self-end text-md-end"
-                      >
-                        <a
-                          class="d-block standalone mt-1"
-                          download
-                          href="http://www.africau.edu/images/default/sample.pdf"
-                          target="_blank"
-                        >
-                          Download
-                          <svg
-                            class="ms-2-5 bi icon--fluid"
-                          >
-                            <use
-                              xlink:href="/icons.svg#download"
-                            />
-                          </svg>
-                        </a>
-                      </div>
+                        български
+                      </a>
+                      <span>
+                        (bg)
+                      </span>
+                      <span>
+                        (PDF - 16.2 MB)
+                      </span>
+                    </div>
+                    <div
+                      class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
+                    >
+                      <span>
+                        <strong>
+                          First published:
+                        </strong>
+                         01/12/2022
+                      </span>
+                      <span>
+                        <strong>
+                          Last updated:
+                        </strong>
+                         01/09/2023
+                      </span>
                     </div>
                   </div>
                   <div
-                    class="py-3 border-bottom"
+                    class="border-top border-dark border-opacity-75 p-3 d-grid d-md-block"
                   >
-                    <div
-                      class="row"
+                    <button
+                      aria-controls="language-dropdown"
+                      aria-expanded="false"
+                      class="btn btn-primary d-inline-flex align-items-center justify-content-between gap-3"
+                      data-bs-target="#language-dropdown"
+                      data-bs-toggle="collapse"
+                      type="button"
                     >
-                      <div
-                        class="col-12 col-md-9"
+                      <span
+                        class="text-not-collapsed"
                       >
-                        <small
-                          class="fw-bold m-0"
-                        >
-                          Español
-                          <span
-                            class="fw-normal"
-                          >
-                             (16.2 MB - PDF)
-                          </span>
-                        </small>
-                      </div>
-                      <div
-                        class="col-12 col-md-3 align-self-end text-md-end"
+                        Available translations: (1)
+                      </span>
+                      <span
+                        class="text-collapsed"
                       >
-                        <a
-                          class="d-block standalone mt-1"
-                          download
-                          href="/example.html"
-                          target="_blank"
-                        >
-                          Download
-                          <svg
-                            class="ms-2-5 bi icon--fluid"
-                          >
-                            <use
-                              xlink:href="/icons.svg#download"
-                            />
-                          </svg>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="py-3 border-bottom"
-                  >
-                    <div
-                      class="row"
-                    >
-                      <div
-                        class="col-12 col-md-9"
+                        Close translations: (1)
+                      </span>
+                      <span
+                        aria-hidden="true"
                       >
-                        <small
-                          class="fw-bold m-0"
+                        <svg
+                          class="bi icon--xs"
                         >
-                          Français
-                          <span
-                            class="fw-normal"
-                          >
-                             (16.2 MB - PDF)
-                          </span>
-                        </small>
-                      </div>
-                      <div
-                        class="col-12 col-md-3 align-self-end text-md-end"
-                      >
-                        <a
-                          class="d-block standalone mt-1"
-                          download
-                          href="/example.html"
-                          target="_blank"
-                        >
-                          Download
-                          <svg
-                            class="ms-2-5 bi icon--fluid"
-                          >
-                            <use
-                              xlink:href="/icons.svg#download"
-                            />
-                          </svg>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="pt-3"
-                  >
-                    <p
-                      class="mb-2"
-                    >
-                      Looking for another language which is not on the list? 
-                    </p>
-                    <a
-                      class="d-block"
-                      href="/example.html"
-                    >
-                      Find out why.
-                    </a>
+                          <use
+                            xlink:href="/icons.svg#chevron-up"
+                          />
+                        </svg>
+                      </span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1447,230 +1417,200 @@ exports[`OE - Glossary detail renders correctly 1`] = `
             class="mt-4"
           >
             <div
-              class="bcl-file border rounded"
+              class="bcl-file border border-2 border-dark rounded"
             >
               <div
-                class="px-3-5 py-3"
+                class="p-3 d-md-flex gap-3"
               >
                 <div
-                  class="d-md-flex"
+                  class="flex-shrink-0 mb-2 mb-md-0"
                 >
-                  <div
-                    class="pe-2 pb-2"
+                  <svg
+                    aria-hidden="true"
+                    class="icon--file bi icon--m"
                   >
-                    <svg
-                      class="mt-1 icon--file bi icon--xl"
-                    >
-                      <use
-                        xlink:href="/icons.svg#file-pdf-fill"
-                      />
-                    </svg>
-                  </div>
-                  <div
-                    class="d-md-flex flex-grow-1"
+                    <use
+                      xlink:href="/icons.svg#filetype-pdf"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="flex-grow-1"
+                >
+                  <p
+                    class="fw-bold mb-2"
                   >
-                    <div
-                      class="flex-grow-1"
-                    >
-                      <p
-                        class="fw-medium m-0 fs-5"
-                      >
-                        File title
-                      </p>
-                      <small
-                        class="fw-medium m-0"
-                      >
-                        English
-                        <span
-                          class="fw-normal"
-                        >
-                           (16.2 MB - PDF)
-                        </span>
-                      </small>
-                    </div>
                     <a
-                      class="standalone align-self-center d-inline-block mt-1 mt-md-0 flex-shrink-0"
                       download
                       href="/example.html"
                       target="_blank"
                     >
-                      Download
-                      <svg
-                        class="ms-2-5 bi icon--fluid"
-                      >
-                        <use
-                          xlink:href="/icons.svg#download"
-                        />
-                      </svg>
+                      European Medicines Agency (EMA) stakeholder relations management framework
                     </a>
-                  </div>
+                  </p>
+                  <p
+                    class="mb-3"
+                  >
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut ex tristique, dignissim sem ac, bibendum est. Sed vehicula lorem non nunc tincidunt hendrerit. Nunc tristique ante et fringilla fermentum.
+                  </p>
+                  <p
+                    class="text-muted mb-0"
+                  >
+                    <strong>
+                      Reference number:
+                    </strong>
+                     EMA/48651/2016
+                  </p>
                 </div>
               </div>
               <div
-                class="bg-lighter py-3 px-4 border-top"
+                class="border-top border-dark border-opacity-75 px-3 py-2"
               >
                 <div
-                  class="text-end text-md-center"
+                  class="d-flex flex-wrap align-items-baseline gap-2"
                 >
                   <a
+                    class="fw-bold"
+                    download
+                    href="/example.html"
+                    target="_blank"
+                  >
+                    English
+                  </a>
+                  <span>
+                    (en)
+                  </span>
+                  <span>
+                    (PDF - 16.2 MB)
+                  </span>
+                </div>
+                <div
+                  class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
+                >
+                  <span>
+                    <strong>
+                      First published:
+                    </strong>
+                     01/12/2022
+                  </span>
+                  <span>
+                    <strong>
+                      Last updated:
+                    </strong>
+                     01/09/2023
+                  </span>
+                </div>
+              </div>
+              <div>
+                <div
+                  class="border-top border-dark border-opacity-75 p-3 d-grid d-md-block"
+                >
+                  <button
                     aria-controls="language-dropdown-1"
                     aria-expanded="false"
-                    class="standalone"
+                    class="btn btn-primary d-inline-flex align-items-center justify-content-between gap-3"
+                    data-bs-target="#language-dropdown-1"
                     data-bs-toggle="collapse"
-                    href="#language-dropdown-1"
-                    role="button"
+                    type="button"
                   >
-                    Other languages (3)
-                    <svg
-                      class="ms-2-5 bi icon--2xs"
+                    <span
+                      class="text-not-collapsed"
                     >
-                      <use
-                        xlink:href="/icons.svg#caret-down-fill"
-                      />
-                    </svg>
-                  </a>
+                      Available translations: (1)
+                    </span>
+                    <span
+                      class="text-collapsed"
+                    >
+                      Close translations: (1)
+                    </span>
+                    <span
+                      aria-hidden="true"
+                    >
+                      <svg
+                        class="bi icon--xs"
+                      >
+                        <use
+                          xlink:href="/icons.svg#chevron-down"
+                        />
+                      </svg>
+                    </span>
+                  </button>
                 </div>
                 <div
                   class="collapse"
                   id="language-dropdown-1"
                 >
                   <div
-                    class="py-3 border-bottom"
+                    class="border-top border-dark border-opacity-75 px-3 py-2"
                   >
                     <div
-                      class="row"
+                      class="d-flex flex-wrap align-items-baseline gap-2"
                     >
-                      <div
-                        class="col-12 col-md-9"
+                      <a
+                        class="fw-bold"
+                        download
+                        href="/example.html"
+                        target="_blank"
                       >
-                        <small
-                          class="fw-bold m-0"
-                        >
-                          български
-                          <span
-                            class="fw-normal"
-                          >
-                             (16.2 MB - PDF)
-                          </span>
-                        </small>
-                      </div>
-                      <div
-                        class="col-12 col-md-3 align-self-end text-md-end"
-                      >
-                        <a
-                          class="d-block standalone mt-1"
-                          download
-                          href="http://www.africau.edu/images/default/sample.pdf"
-                          target="_blank"
-                        >
-                          Download
-                          <svg
-                            class="ms-2-5 bi icon--fluid"
-                          >
-                            <use
-                              xlink:href="/icons.svg#download"
-                            />
-                          </svg>
-                        </a>
-                      </div>
+                        български
+                      </a>
+                      <span>
+                        (bg)
+                      </span>
+                      <span>
+                        (PDF - 16.2 MB)
+                      </span>
+                    </div>
+                    <div
+                      class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
+                    >
+                      <span>
+                        <strong>
+                          First published:
+                        </strong>
+                         01/12/2022
+                      </span>
+                      <span>
+                        <strong>
+                          Last updated:
+                        </strong>
+                         01/09/2023
+                      </span>
                     </div>
                   </div>
                   <div
-                    class="py-3 border-bottom"
+                    class="border-top border-dark border-opacity-75 p-3 d-grid d-md-block"
                   >
-                    <div
-                      class="row"
+                    <button
+                      aria-controls="language-dropdown-1"
+                      aria-expanded="false"
+                      class="btn btn-primary d-inline-flex align-items-center justify-content-between gap-3"
+                      data-bs-target="#language-dropdown-1"
+                      data-bs-toggle="collapse"
+                      type="button"
                     >
-                      <div
-                        class="col-12 col-md-9"
+                      <span
+                        class="text-not-collapsed"
                       >
-                        <small
-                          class="fw-bold m-0"
-                        >
-                          Español
-                          <span
-                            class="fw-normal"
-                          >
-                             (16.2 MB - PDF)
-                          </span>
-                        </small>
-                      </div>
-                      <div
-                        class="col-12 col-md-3 align-self-end text-md-end"
+                        Available translations: (1)
+                      </span>
+                      <span
+                        class="text-collapsed"
                       >
-                        <a
-                          class="d-block standalone mt-1"
-                          download
-                          href="/example.html"
-                          target="_blank"
-                        >
-                          Download
-                          <svg
-                            class="ms-2-5 bi icon--fluid"
-                          >
-                            <use
-                              xlink:href="/icons.svg#download"
-                            />
-                          </svg>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="py-3 border-bottom"
-                  >
-                    <div
-                      class="row"
-                    >
-                      <div
-                        class="col-12 col-md-9"
+                        Close translations: (1)
+                      </span>
+                      <span
+                        aria-hidden="true"
                       >
-                        <small
-                          class="fw-bold m-0"
+                        <svg
+                          class="bi icon--xs"
                         >
-                          Français
-                          <span
-                            class="fw-normal"
-                          >
-                             (16.2 MB - PDF)
-                          </span>
-                        </small>
-                      </div>
-                      <div
-                        class="col-12 col-md-3 align-self-end text-md-end"
-                      >
-                        <a
-                          class="d-block standalone mt-1"
-                          download
-                          href="/example.html"
-                          target="_blank"
-                        >
-                          Download
-                          <svg
-                            class="ms-2-5 bi icon--fluid"
-                          >
-                            <use
-                              xlink:href="/icons.svg#download"
-                            />
-                          </svg>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="pt-3"
-                  >
-                    <p
-                      class="mb-2"
-                    >
-                      Looking for another language which is not on the list? 
-                    </p>
-                    <a
-                      class="d-block"
-                      href="/example.html"
-                    >
-                      Find out why.
-                    </a>
+                          <use
+                            xlink:href="/icons.svg#chevron-up"
+                          />
+                        </svg>
+                      </span>
+                    </button>
                   </div>
                 </div>
               </div>
