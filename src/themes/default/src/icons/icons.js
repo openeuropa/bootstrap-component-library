@@ -78,6 +78,7 @@ module.exports = [
   "filter.svg",
 
   // Files and folders
+  "filetype-pdf.svg",
   "file-earmark-pdf.svg",
   "file-arrow-down-fill.svg",
   "file-pdf-fill.svg",
