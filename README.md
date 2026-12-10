@@ -80,6 +80,15 @@ used.
 Examples of the configuration files are available in the theme packages, the
 `bcl-builder` is used to build those packages in the library as well.
 
+See [builder/README.md](builder/README.md) for all the scripts and options.
+
+#### Project colors
+
+To use the colors of a project design, set only its main colors (primary,
+secondary...) in one scss file. The `color-scheme` script then generates the
+CSS variables, the tones (`--bs-primary-lighter-90`...) and the component
+colors. See [Setup Color Scheme](builder/README.md#setup-color-scheme).
+
 ### Anatomy of a theme package
 
 The theme packages aim to be a ready solution for integrating the library
