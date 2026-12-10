@@ -3,6 +3,21 @@ import Offcanvas from "@openeuropa/bcl-bootstrap/js/src/offcanvas";
 import EventHandler from "@openeuropa/bcl-bootstrap/js/src/dom/event-handler";
 import SelectorEngine from "@openeuropa/bcl-bootstrap/js/src/dom/selector-engine";
 
+// Bootstrap removes the offcanvas role on hide: put back the markup role.
+// Listeners on document, so it works without init() and after dispose.
+const offcanvasRoles = new WeakMap();
+
+EventHandler.on(document, "show.bs.offcanvas", (event) => {
+  offcanvasRoles.set(event.target, event.target.getAttribute("role"));
+});
+
+EventHandler.on(document, "hidden.bs.offcanvas", (event) => {
+  const role = offcanvasRoles.get(event.target);
+  if (role) {
+    event.target.setAttribute("role", role);
+  }
+});
+
 /**
  * AccessibleToggle enhances Bootstrap Modal and Offcanvas components by:
  * - Adding ARIA attributes for improved accessibility.
