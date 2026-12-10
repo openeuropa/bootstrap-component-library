@@ -30,9 +30,8 @@ describe("AccessibleToggle - offcanvas role", () => {
     document.body.innerHTML = "";
   });
 
-  test("restores the role from the markup after hide", async () => {
+  test("restores the role from the markup after hide, without init", async () => {
     const offcanvas = setup("region");
-    AccessibleToggle.init(toggles);
 
     await showAndHide(offcanvas);
 
@@ -40,7 +39,7 @@ describe("AccessibleToggle - offcanvas role", () => {
     expect(offcanvas.hasAttribute("aria-modal")).toBe(false);
   });
 
-  test("keeps the first role when init runs again while open", async () => {
+  test("restores the role when init runs again while open", async () => {
     const offcanvas = setup("region");
     AccessibleToggle.init(toggles);
 
@@ -50,6 +49,16 @@ describe("AccessibleToggle - offcanvas role", () => {
     AccessibleToggle.init(toggles);
     instance.hide();
     await wait();
+
+    expect(offcanvas.getAttribute("role")).toBe("region");
+  });
+
+  test("restores the role after dispose and create again", async () => {
+    const offcanvas = setup("region");
+
+    await showAndHide(offcanvas);
+    Offcanvas.getInstance(offcanvas).dispose();
+    await showAndHide(offcanvas);
 
     expect(offcanvas.getAttribute("role")).toBe("region");
   });
