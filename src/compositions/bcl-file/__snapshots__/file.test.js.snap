@@ -13,10 +13,10 @@ exports[`OE - File Card renders correctly 1`] = `
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--xl"
         >
           <use
-            xlink:href="/icons.svg#filetype-pdf"
+            xlink:href="/icons.svg#file-pdf-fill"
           />
         </svg>
       </div>
@@ -24,27 +24,25 @@ exports[`OE - File Card renders correctly 1`] = `
         class="flex-grow-1"
       >
         <p
-          class="fw-bold mb-2"
+          class="fw-medium mb-2 fs-5"
         >
-          <a
-            href="/example.html"
-          >
-            European Medicines Agency (EMA) stakeholder relations management framework
-          </a>
+          Document title
         </p>
         <p
           class="mb-3"
         >
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut ex tristique, dignissim sem ac, bibendum est. Sed vehicula lorem non nunc tincidunt hendrerit. Nunc tristique ante et fringilla fermentum.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
         </p>
-        <p
-          class="text-muted mb-0"
+        <span
+          class="text-muted d-inline-block me-3 mb-2 mb-md-0 text-nowrap"
         >
-          <strong>
-            Reference number:
-          </strong>
-           EMA/48651/2016
-        </p>
+          Article
+        </span>
+        <span
+          class="text-muted d-inline-block me-3 text-nowrap"
+        >
+          Published : 3 September 2022
+        </span>
       </div>
     </div>
     <div
@@ -53,35 +51,30 @@ exports[`OE - File Card renders correctly 1`] = `
       <div
         class="d-flex flex-wrap align-items-baseline gap-2"
       >
-        <a
-          class="fw-bold"
-          download
-          href="/example.html"
-          target="_blank"
-        >
+        <span>
           English
-        </a>
-        <span>
-          (en)
         </span>
         <span>
-          (PDF - 16.2 MB)
+          (16.2 MB - PDF)
         </span>
-      </div>
-      <div
-        class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
-      >
-        <span>
-          <strong>
-            First published:
-          </strong>
-           01/12/2022
-        </span>
-        <span>
-          <strong>
-            Last updated:
-          </strong>
-           01/09/2023
+        <span
+          class="ms-md-auto"
+        >
+          <a
+            class="fw-bold standalone"
+            download
+            href="/example.html"
+            target="_blank"
+          >
+            Download
+            <svg
+              class="ms-2-5 bi icon--fluid"
+            >
+              <use
+                xlink:href="/icons.svg#download"
+              />
+            </svg>
+          </a>
         </span>
       </div>
     </div>
@@ -100,21 +93,21 @@ exports[`OE - File Card renders correctly 1`] = `
           <span
             class="text-not-collapsed"
           >
-            Available translations: (1)
+            Other languages (3)
           </span>
           <span
             class="text-collapsed"
           >
-            Close translations: (1)
+            Other languages (3)
           </span>
           <span
             aria-hidden="true"
           >
             <svg
-              class="bi icon--xs"
+              class="bi icon--2xs"
             >
               <use
-                xlink:href="/icons.svg#chevron-down"
+                xlink:href="/icons.svg#caret-down-fill"
               />
             </svg>
           </span>
@@ -127,40 +120,147 @@ exports[`OE - File Card renders correctly 1`] = `
         <div
           class="border-top border-dark border-opacity-75 px-3 py-2"
         >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title FR
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
           <div
             class="d-flex flex-wrap align-items-baseline gap-2"
           >
-            <a
-              class="fw-bold"
-              download
-              href="/example.html"
-              target="_blank"
-            >
-              български
-            </a>
             <span>
-              (bg)
+              Français
             </span>
             <span>
-              (PDF - 16.2 MB)
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
             </span>
           </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title ES
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.  Duis fermentum facilisis ex, ac porta massa. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            <br />
+              Duis fermentum facilisis ex, ac porta massa.
+          </p>
           <div
-            class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
+            class="d-flex flex-wrap align-items-baseline gap-2"
           >
             <span>
-              <strong>
-                First published:
-              </strong>
-               01/12/2022
+              Español
             </span>
             <span>
-              <strong>
-                Last updated:
-              </strong>
-               01/09/2023
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
             </span>
           </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title BG
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
+          <div
+            class="d-flex flex-wrap align-items-baseline gap-2"
+          >
+            <span>
+              български
+            </span>
+            <span>
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
+            </span>
+          </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="mb-2 d-inline-block me-2"
+          >
+            Looking for another language which is not on the list?
+          </p>
+          <a
+            href="/example.html"
+          >
+            Find out why.
+          </a>
         </div>
         <div
           class="border-top border-dark border-opacity-75 p-3 d-grid d-md-block"
@@ -176,21 +276,21 @@ exports[`OE - File Card renders correctly 1`] = `
             <span
               class="text-not-collapsed"
             >
-              Available translations: (1)
+              Other languages (3)
             </span>
             <span
               class="text-collapsed"
             >
-              Close translations: (1)
+              Other languages (3)
             </span>
             <span
               aria-hidden="true"
             >
               <svg
-                class="bi icon--xs"
+                class="bi icon--2xs icon--rotate-180"
               >
                 <use
-                  xlink:href="/icons.svg#chevron-up"
+                  xlink:href="/icons.svg#caret-down-fill"
                 />
               </svg>
             </span>
@@ -215,7 +315,7 @@ exports[`OE - File Card renders correctly with different download icon 1`] = `
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--m"
         >
           <use
             xlink:href="/icons.svg#filetype-pdf"
@@ -229,7 +329,9 @@ exports[`OE - File Card renders correctly with different download icon 1`] = `
           class="fw-bold mb-2"
         >
           <a
+            download
             href="/example.html"
+            target="_blank"
           >
             European Medicines Agency (EMA) stakeholder relations management framework
           </a>
@@ -255,26 +357,33 @@ exports[`OE - File Card renders correctly with different download icon 1`] = `
       <div
         class="d-flex flex-wrap align-items-baseline gap-2"
       >
-        <a
-          class="fw-bold"
-          download
-          href="/example.html"
-          target="_blank"
-        >
+        <span>
           English
-          <svg
-            class="ms-2-5 bi icon--fluid"
-          >
-            <use
-              xlink:href="#cloud-download"
-            />
-          </svg>
-        </a>
+        </span>
         <span>
           (en)
         </span>
         <span>
           (PDF - 16.2 MB)
+        </span>
+        <span
+          class="ms-md-auto"
+        >
+          <a
+            class="fw-bold standalone"
+            download
+            href="/example.html"
+            target="_blank"
+          >
+            Download
+            <svg
+              class="ms-2-5 bi icon--fluid"
+            >
+              <use
+                xlink:href="/icons.svg#cloud-download"
+              />
+            </svg>
+          </a>
         </span>
       </div>
       <div
@@ -424,7 +533,7 @@ exports[`OE - File Card renders correctly with download that has different icon 
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--m"
         >
           <use
             xlink:href="/icons.svg#filetype-pdf"
@@ -438,7 +547,9 @@ exports[`OE - File Card renders correctly with download that has different icon 
           class="fw-bold mb-2"
         >
           <a
+            download
             href="/example.html"
+            target="_blank"
           >
             European Medicines Agency (EMA) stakeholder relations management framework
           </a>
@@ -464,26 +575,33 @@ exports[`OE - File Card renders correctly with download that has different icon 
       <div
         class="d-flex flex-wrap align-items-baseline gap-2"
       >
-        <a
-          class="fw-bold"
-          download
-          href="/example.html"
-          target="_blank"
-        >
+        <span>
           English
-          <svg
-            class="ms-2-5 bi icon--s"
-          >
-            <use
-              xlink:href="new_icons.svg#"
-            />
-          </svg>
-        </a>
+        </span>
         <span>
           (en)
         </span>
         <span>
           (PDF - 16.2 MB)
+        </span>
+        <span
+          class="ms-md-auto"
+        >
+          <a
+            class="fw-bold standalone"
+            download
+            href="/example.html"
+            target="_blank"
+          >
+            Download
+            <svg
+              class="ms-2-5 bi icon--fluid"
+            >
+              <use
+                xlink:href="new_icons.svg#download"
+              />
+            </svg>
+          </a>
         </span>
       </div>
       <div
@@ -633,7 +751,7 @@ exports[`OE - File Card renders correctly with empty download icon name 1`] = `
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--m"
         >
           <use
             xlink:href="/icons.svg#filetype-pdf"
@@ -647,7 +765,9 @@ exports[`OE - File Card renders correctly with empty download icon name 1`] = `
           class="fw-bold mb-2"
         >
           <a
+            download
             href="/example.html"
+            target="_blank"
           >
             European Medicines Agency (EMA) stakeholder relations management framework
           </a>
@@ -673,26 +793,33 @@ exports[`OE - File Card renders correctly with empty download icon name 1`] = `
       <div
         class="d-flex flex-wrap align-items-baseline gap-2"
       >
-        <a
-          class="fw-bold"
-          download
-          href="/example.html"
-          target="_blank"
-        >
+        <span>
           English
-          <svg
-            class="ms-2-5 bi icon--m"
-          >
-            <use
-              xlink:href="#"
-            />
-          </svg>
-        </a>
+        </span>
         <span>
           (en)
         </span>
         <span>
           (PDF - 16.2 MB)
+        </span>
+        <span
+          class="ms-md-auto"
+        >
+          <a
+            class="fw-bold standalone"
+            download
+            href="/example.html"
+            target="_blank"
+          >
+            Download
+            <svg
+              class="ms-2-5 bi icon--m"
+            >
+              <use
+                xlink:href="/icons.svg#download"
+              />
+            </svg>
+          </a>
         </span>
       </div>
       <div
@@ -842,7 +969,7 @@ exports[`OE - File Card renders correctly with new attributes download 1`] = `
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--m"
         >
           <use
             xlink:href="/icons.svg#filetype-pdf"
@@ -856,7 +983,10 @@ exports[`OE - File Card renders correctly with new attributes download 1`] = `
           class="fw-bold mb-2"
         >
           <a
+            download
+            example="test"
             href="/example.html"
+            target="_blank"
           >
             European Medicines Agency (EMA) stakeholder relations management framework
           </a>
@@ -882,20 +1012,34 @@ exports[`OE - File Card renders correctly with new attributes download 1`] = `
       <div
         class="d-flex flex-wrap align-items-baseline gap-2"
       >
-        <a
-          class="fw-bold"
-          download
-          example="test"
-          href="/example.html"
-          target="_blank"
-        >
+        <span>
           English
-        </a>
+        </span>
         <span>
           (en)
         </span>
         <span>
           (PDF - 16.2 MB)
+        </span>
+        <span
+          class="ms-md-auto"
+        >
+          <a
+            class="fw-bold standalone"
+            download
+            example="test"
+            href="/example.html"
+            target="_blank"
+          >
+            Go here
+            <svg
+              class="ms-2-5 bi icon--fluid"
+            >
+              <use
+                xlink:href="/icons.svg#download"
+              />
+            </svg>
+          </a>
         </span>
       </div>
       <div
@@ -1045,7 +1189,7 @@ exports[`OE - File Card renders correctly with override default attributes downl
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--m"
         >
           <use
             xlink:href="/icons.svg#filetype-pdf"
@@ -1059,7 +1203,10 @@ exports[`OE - File Card renders correctly with override default attributes downl
           class="fw-bold mb-2"
         >
           <a
+            class="new-class"
+            download="false"
             href="/example.html"
+            target="_self"
           >
             European Medicines Agency (EMA) stakeholder relations management framework
           </a>
@@ -1085,19 +1232,33 @@ exports[`OE - File Card renders correctly with override default attributes downl
       <div
         class="d-flex flex-wrap align-items-baseline gap-2"
       >
-        <a
-          class="fw-bold new-class"
-          download="false"
-          href="/example.html"
-          target="_self"
-        >
+        <span>
           English
-        </a>
+        </span>
         <span>
           (en)
         </span>
         <span>
           (PDF - 16.2 MB)
+        </span>
+        <span
+          class="ms-md-auto"
+        >
+          <a
+            class="fw-bold standalone new-class"
+            download="false"
+            href="/example.html"
+            target="_self"
+          >
+            Go here
+            <svg
+              class="ms-2-5 bi icon--fluid"
+            >
+              <use
+                xlink:href="/icons.svg#download"
+              />
+            </svg>
+          </a>
         </span>
       </div>
       <div
@@ -1252,10 +1413,10 @@ exports[`OE - File Card renders correctly with title 1`] = `
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--xl"
         >
           <use
-            xlink:href="/icons.svg#filetype-pdf"
+            xlink:href="/icons.svg#file-pdf-fill"
           />
         </svg>
       </div>
@@ -1263,27 +1424,25 @@ exports[`OE - File Card renders correctly with title 1`] = `
         class="flex-grow-1"
       >
         <p
-          class="fw-bold mb-2"
+          class="fw-medium mb-2 fs-5"
         >
-          <a
-            href="/example.html"
-          >
-            European Medicines Agency (EMA) stakeholder relations management framework
-          </a>
+          Document title
         </p>
         <p
           class="mb-3"
         >
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut ex tristique, dignissim sem ac, bibendum est. Sed vehicula lorem non nunc tincidunt hendrerit. Nunc tristique ante et fringilla fermentum.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
         </p>
-        <p
-          class="text-muted mb-0"
+        <span
+          class="text-muted d-inline-block me-3 mb-2 mb-md-0 text-nowrap"
         >
-          <strong>
-            Reference number:
-          </strong>
-           EMA/48651/2016
-        </p>
+          Article
+        </span>
+        <span
+          class="text-muted d-inline-block me-3 text-nowrap"
+        >
+          Published : 3 September 2022
+        </span>
       </div>
     </div>
     <div
@@ -1292,35 +1451,30 @@ exports[`OE - File Card renders correctly with title 1`] = `
       <div
         class="d-flex flex-wrap align-items-baseline gap-2"
       >
-        <a
-          class="fw-bold"
-          download
-          href="/example.html"
-          target="_blank"
-        >
+        <span>
           English
-        </a>
-        <span>
-          (en)
         </span>
         <span>
-          (PDF - 16.2 MB)
+          (16.2 MB - PDF)
         </span>
-      </div>
-      <div
-        class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
-      >
-        <span>
-          <strong>
-            First published:
-          </strong>
-           01/12/2022
-        </span>
-        <span>
-          <strong>
-            Last updated:
-          </strong>
-           01/09/2023
+        <span
+          class="ms-md-auto"
+        >
+          <a
+            class="fw-bold standalone"
+            download
+            href="/example.html"
+            target="_blank"
+          >
+            Download
+            <svg
+              class="ms-2-5 bi icon--fluid"
+            >
+              <use
+                xlink:href="/icons.svg#download"
+              />
+            </svg>
+          </a>
         </span>
       </div>
     </div>
@@ -1339,21 +1493,21 @@ exports[`OE - File Card renders correctly with title 1`] = `
           <span
             class="text-not-collapsed"
           >
-            Available translations: (1)
+            Other languages (3)
           </span>
           <span
             class="text-collapsed"
           >
-            Close translations: (1)
+            Other languages (3)
           </span>
           <span
             aria-hidden="true"
           >
             <svg
-              class="bi icon--xs"
+              class="bi icon--2xs"
             >
               <use
-                xlink:href="/icons.svg#chevron-down"
+                xlink:href="/icons.svg#caret-down-fill"
               />
             </svg>
           </span>
@@ -1366,40 +1520,147 @@ exports[`OE - File Card renders correctly with title 1`] = `
         <div
           class="border-top border-dark border-opacity-75 px-3 py-2"
         >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title FR
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
           <div
             class="d-flex flex-wrap align-items-baseline gap-2"
           >
-            <a
-              class="fw-bold"
-              download
-              href="/example.html"
-              target="_blank"
-            >
-              български
-            </a>
             <span>
-              (bg)
+              Français
             </span>
             <span>
-              (PDF - 16.2 MB)
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
             </span>
           </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title ES
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.  Duis fermentum facilisis ex, ac porta massa. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            <br />
+              Duis fermentum facilisis ex, ac porta massa.
+          </p>
           <div
-            class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
+            class="d-flex flex-wrap align-items-baseline gap-2"
           >
             <span>
-              <strong>
-                First published:
-              </strong>
-               01/12/2022
+              Español
             </span>
             <span>
-              <strong>
-                Last updated:
-              </strong>
-               01/09/2023
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
             </span>
           </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title BG
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
+          <div
+            class="d-flex flex-wrap align-items-baseline gap-2"
+          >
+            <span>
+              български
+            </span>
+            <span>
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
+            </span>
+          </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="mb-2 d-inline-block me-2"
+          >
+            Looking for another language which is not on the list?
+          </p>
+          <a
+            href="/example.html"
+          >
+            Find out why.
+          </a>
         </div>
         <div
           class="border-top border-dark border-opacity-75 p-3 d-grid d-md-block"
@@ -1415,21 +1676,21 @@ exports[`OE - File Card renders correctly with title 1`] = `
             <span
               class="text-not-collapsed"
             >
-              Available translations: (1)
+              Other languages (3)
             </span>
             <span
               class="text-collapsed"
             >
-              Close translations: (1)
+              Other languages (3)
             </span>
             <span
               aria-hidden="true"
             >
               <svg
-                class="bi icon--xs"
+                class="bi icon--2xs icon--rotate-180"
               >
                 <use
-                  xlink:href="/icons.svg#chevron-up"
+                  xlink:href="/icons.svg#caret-down-fill"
                 />
               </svg>
             </span>
@@ -1454,10 +1715,10 @@ exports[`OE - File Card translations renders correctly with download that has di
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--xl"
         >
           <use
-            xlink:href="/icons.svg#filetype-pdf"
+            xlink:href="/icons.svg#file-pdf-fill"
           />
         </svg>
       </div>
@@ -1465,27 +1726,25 @@ exports[`OE - File Card translations renders correctly with download that has di
         class="flex-grow-1"
       >
         <p
-          class="fw-bold mb-2"
+          class="fw-medium mb-2 fs-5"
         >
-          <a
-            href="/example.html"
-          >
-            European Medicines Agency (EMA) stakeholder relations management framework
-          </a>
+          Document title
         </p>
         <p
           class="mb-3"
         >
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut ex tristique, dignissim sem ac, bibendum est. Sed vehicula lorem non nunc tincidunt hendrerit. Nunc tristique ante et fringilla fermentum.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
         </p>
-        <p
-          class="text-muted mb-0"
+        <span
+          class="text-muted d-inline-block me-3 mb-2 mb-md-0 text-nowrap"
         >
-          <strong>
-            Reference number:
-          </strong>
-           EMA/48651/2016
-        </p>
+          Article
+        </span>
+        <span
+          class="text-muted d-inline-block me-3 text-nowrap"
+        >
+          Published : 3 September 2022
+        </span>
       </div>
     </div>
     <div
@@ -1494,42 +1753,30 @@ exports[`OE - File Card translations renders correctly with download that has di
       <div
         class="d-flex flex-wrap align-items-baseline gap-2"
       >
-        <a
-          class="fw-bold"
-          download
-          href="/example.html"
-          target="_blank"
-        >
+        <span>
           English
-          <svg
-            class="ms-2-5 bi icon--s"
+        </span>
+        <span>
+          (16.2 MB - PDF)
+        </span>
+        <span
+          class="ms-md-auto"
+        >
+          <a
+            class="fw-bold standalone"
+            download
+            href="/example.html"
+            target="_blank"
           >
-            <use
-              xlink:href="new_icons.svg#"
-            />
-          </svg>
-        </a>
-        <span>
-          (en)
-        </span>
-        <span>
-          (PDF - 16.2 MB)
-        </span>
-      </div>
-      <div
-        class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
-      >
-        <span>
-          <strong>
-            First published:
-          </strong>
-           01/12/2022
-        </span>
-        <span>
-          <strong>
-            Last updated:
-          </strong>
-           01/09/2023
+            Download
+            <svg
+              class="ms-2-5 bi icon--fluid"
+            >
+              <use
+                xlink:href="new_icons.svg#download"
+              />
+            </svg>
+          </a>
         </span>
       </div>
     </div>
@@ -1548,21 +1795,21 @@ exports[`OE - File Card translations renders correctly with download that has di
           <span
             class="text-not-collapsed"
           >
-            Available translations: (1)
+            Other languages (3)
           </span>
           <span
             class="text-collapsed"
           >
-            Close translations: (1)
+            Other languages (3)
           </span>
           <span
             aria-hidden="true"
           >
             <svg
-              class="bi icon--xs"
+              class="bi icon--2xs"
             >
               <use
-                xlink:href="/icons.svg#chevron-down"
+                xlink:href="/icons.svg#caret-down-fill"
               />
             </svg>
           </span>
@@ -1575,40 +1822,147 @@ exports[`OE - File Card translations renders correctly with download that has di
         <div
           class="border-top border-dark border-opacity-75 px-3 py-2"
         >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title FR
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
           <div
             class="d-flex flex-wrap align-items-baseline gap-2"
           >
-            <a
-              class="fw-bold"
-              download
-              href="/example.html"
-              target="_blank"
-            >
-              български
-            </a>
             <span>
-              (bg)
+              Français
             </span>
             <span>
-              (PDF - 16.2 MB)
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
             </span>
           </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title ES
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.  Duis fermentum facilisis ex, ac porta massa. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            <br />
+              Duis fermentum facilisis ex, ac porta massa.
+          </p>
           <div
-            class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
+            class="d-flex flex-wrap align-items-baseline gap-2"
           >
             <span>
-              <strong>
-                First published:
-              </strong>
-               01/12/2022
+              Español
             </span>
             <span>
-              <strong>
-                Last updated:
-              </strong>
-               01/09/2023
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
             </span>
           </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title BG
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
+          <div
+            class="d-flex flex-wrap align-items-baseline gap-2"
+          >
+            <span>
+              български
+            </span>
+            <span>
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
+            </span>
+          </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="mb-2 d-inline-block me-2"
+          >
+            Looking for another language which is not on the list?
+          </p>
+          <a
+            href="/example.html"
+          >
+            Find out why.
+          </a>
         </div>
         <div
           class="border-top border-dark border-opacity-75 p-3 d-grid d-md-block"
@@ -1624,21 +1978,21 @@ exports[`OE - File Card translations renders correctly with download that has di
             <span
               class="text-not-collapsed"
             >
-              Available translations: (1)
+              Other languages (3)
             </span>
             <span
               class="text-collapsed"
             >
-              Close translations: (1)
+              Other languages (3)
             </span>
             <span
               aria-hidden="true"
             >
               <svg
-                class="bi icon--xs"
+                class="bi icon--2xs icon--rotate-180"
               >
                 <use
-                  xlink:href="/icons.svg#chevron-up"
+                  xlink:href="/icons.svg#caret-down-fill"
                 />
               </svg>
             </span>
@@ -1663,10 +2017,10 @@ exports[`OE - File Card translations renders correctly with empty download icon 
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--xl"
         >
           <use
-            xlink:href="/icons.svg#filetype-pdf"
+            xlink:href="/icons.svg#file-pdf-fill"
           />
         </svg>
       </div>
@@ -1674,27 +2028,25 @@ exports[`OE - File Card translations renders correctly with empty download icon 
         class="flex-grow-1"
       >
         <p
-          class="fw-bold mb-2"
+          class="fw-medium mb-2 fs-5"
         >
-          <a
-            href="/example.html"
-          >
-            European Medicines Agency (EMA) stakeholder relations management framework
-          </a>
+          Document title
         </p>
         <p
           class="mb-3"
         >
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut ex tristique, dignissim sem ac, bibendum est. Sed vehicula lorem non nunc tincidunt hendrerit. Nunc tristique ante et fringilla fermentum.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
         </p>
-        <p
-          class="text-muted mb-0"
+        <span
+          class="text-muted d-inline-block me-3 mb-2 mb-md-0 text-nowrap"
         >
-          <strong>
-            Reference number:
-          </strong>
-           EMA/48651/2016
-        </p>
+          Article
+        </span>
+        <span
+          class="text-muted d-inline-block me-3 text-nowrap"
+        >
+          Published : 3 September 2022
+        </span>
       </div>
     </div>
     <div
@@ -1703,42 +2055,30 @@ exports[`OE - File Card translations renders correctly with empty download icon 
       <div
         class="d-flex flex-wrap align-items-baseline gap-2"
       >
-        <a
-          class="fw-bold"
-          download
-          href="/example.html"
-          target="_blank"
-        >
+        <span>
           English
-          <svg
-            class="ms-2-5 bi icon--m"
+        </span>
+        <span>
+          (16.2 MB - PDF)
+        </span>
+        <span
+          class="ms-md-auto"
+        >
+          <a
+            class="fw-bold standalone"
+            download
+            href="/example.html"
+            target="_blank"
           >
-            <use
-              xlink:href="#"
-            />
-          </svg>
-        </a>
-        <span>
-          (en)
-        </span>
-        <span>
-          (PDF - 16.2 MB)
-        </span>
-      </div>
-      <div
-        class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
-      >
-        <span>
-          <strong>
-            First published:
-          </strong>
-           01/12/2022
-        </span>
-        <span>
-          <strong>
-            Last updated:
-          </strong>
-           01/09/2023
+            Download
+            <svg
+              class="ms-2-5 bi icon--m"
+            >
+              <use
+                xlink:href="/icons.svg#download"
+              />
+            </svg>
+          </a>
         </span>
       </div>
     </div>
@@ -1757,21 +2097,21 @@ exports[`OE - File Card translations renders correctly with empty download icon 
           <span
             class="text-not-collapsed"
           >
-            Available translations: (1)
+            Other languages (3)
           </span>
           <span
             class="text-collapsed"
           >
-            Close translations: (1)
+            Other languages (3)
           </span>
           <span
             aria-hidden="true"
           >
             <svg
-              class="bi icon--xs"
+              class="bi icon--2xs"
             >
               <use
-                xlink:href="/icons.svg#chevron-down"
+                xlink:href="/icons.svg#caret-down-fill"
               />
             </svg>
           </span>
@@ -1784,40 +2124,147 @@ exports[`OE - File Card translations renders correctly with empty download icon 
         <div
           class="border-top border-dark border-opacity-75 px-3 py-2"
         >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title FR
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
           <div
             class="d-flex flex-wrap align-items-baseline gap-2"
           >
-            <a
-              class="fw-bold"
-              download
-              href="/example.html"
-              target="_blank"
-            >
-              български
-            </a>
             <span>
-              (bg)
+              Français
             </span>
             <span>
-              (PDF - 16.2 MB)
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
             </span>
           </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title ES
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.  Duis fermentum facilisis ex, ac porta massa. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            <br />
+              Duis fermentum facilisis ex, ac porta massa.
+          </p>
           <div
-            class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
+            class="d-flex flex-wrap align-items-baseline gap-2"
           >
             <span>
-              <strong>
-                First published:
-              </strong>
-               01/12/2022
+              Español
             </span>
             <span>
-              <strong>
-                Last updated:
-              </strong>
-               01/09/2023
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
             </span>
           </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title BG
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
+          <div
+            class="d-flex flex-wrap align-items-baseline gap-2"
+          >
+            <span>
+              български
+            </span>
+            <span>
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
+            </span>
+          </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="mb-2 d-inline-block me-2"
+          >
+            Looking for another language which is not on the list?
+          </p>
+          <a
+            href="/example.html"
+          >
+            Find out why.
+          </a>
         </div>
         <div
           class="border-top border-dark border-opacity-75 p-3 d-grid d-md-block"
@@ -1833,21 +2280,21 @@ exports[`OE - File Card translations renders correctly with empty download icon 
             <span
               class="text-not-collapsed"
             >
-              Available translations: (1)
+              Other languages (3)
             </span>
             <span
               class="text-collapsed"
             >
-              Close translations: (1)
+              Other languages (3)
             </span>
             <span
               aria-hidden="true"
             >
               <svg
-                class="bi icon--xs"
+                class="bi icon--2xs icon--rotate-180"
               >
                 <use
-                  xlink:href="/icons.svg#chevron-up"
+                  xlink:href="/icons.svg#caret-down-fill"
                 />
               </svg>
             </span>
@@ -1872,10 +2319,10 @@ exports[`OE - File Card translations renders correctly with new attributes downl
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--xl"
         >
           <use
-            xlink:href="/icons.svg#filetype-pdf"
+            xlink:href="/icons.svg#file-pdf-fill"
           />
         </svg>
       </div>
@@ -1883,27 +2330,25 @@ exports[`OE - File Card translations renders correctly with new attributes downl
         class="flex-grow-1"
       >
         <p
-          class="fw-bold mb-2"
+          class="fw-medium mb-2 fs-5"
         >
-          <a
-            href="/example.html"
-          >
-            European Medicines Agency (EMA) stakeholder relations management framework
-          </a>
+          Document title
         </p>
         <p
           class="mb-3"
         >
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut ex tristique, dignissim sem ac, bibendum est. Sed vehicula lorem non nunc tincidunt hendrerit. Nunc tristique ante et fringilla fermentum.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
         </p>
-        <p
-          class="text-muted mb-0"
+        <span
+          class="text-muted d-inline-block me-3 mb-2 mb-md-0 text-nowrap"
         >
-          <strong>
-            Reference number:
-          </strong>
-           EMA/48651/2016
-        </p>
+          Article
+        </span>
+        <span
+          class="text-muted d-inline-block me-3 text-nowrap"
+        >
+          Published : 3 September 2022
+        </span>
       </div>
     </div>
     <div
@@ -1912,36 +2357,31 @@ exports[`OE - File Card translations renders correctly with new attributes downl
       <div
         class="d-flex flex-wrap align-items-baseline gap-2"
       >
-        <a
-          class="fw-bold"
-          download
-          example="test"
-          href="/example.html"
-          target="_blank"
-        >
+        <span>
           English
-        </a>
-        <span>
-          (en)
         </span>
         <span>
-          (PDF - 16.2 MB)
+          (16.2 MB - PDF)
         </span>
-      </div>
-      <div
-        class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
-      >
-        <span>
-          <strong>
-            First published:
-          </strong>
-           01/12/2022
-        </span>
-        <span>
-          <strong>
-            Last updated:
-          </strong>
-           01/09/2023
+        <span
+          class="ms-md-auto"
+        >
+          <a
+            class="fw-bold standalone"
+            download
+            example="test"
+            href="/example.html"
+            target="_blank"
+          >
+            Go here
+            <svg
+              class="ms-2-5 bi icon--fluid"
+            >
+              <use
+                xlink:href="/icons.svg#download"
+              />
+            </svg>
+          </a>
         </span>
       </div>
     </div>
@@ -1960,21 +2400,21 @@ exports[`OE - File Card translations renders correctly with new attributes downl
           <span
             class="text-not-collapsed"
           >
-            Available translations: (1)
+            Other languages (3)
           </span>
           <span
             class="text-collapsed"
           >
-            Close translations: (1)
+            Other languages (3)
           </span>
           <span
             aria-hidden="true"
           >
             <svg
-              class="bi icon--xs"
+              class="bi icon--2xs"
             >
               <use
-                xlink:href="/icons.svg#chevron-down"
+                xlink:href="/icons.svg#caret-down-fill"
               />
             </svg>
           </span>
@@ -1987,40 +2427,147 @@ exports[`OE - File Card translations renders correctly with new attributes downl
         <div
           class="border-top border-dark border-opacity-75 px-3 py-2"
         >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title FR
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
           <div
             class="d-flex flex-wrap align-items-baseline gap-2"
           >
-            <a
-              class="fw-bold"
-              download
-              href="/example.html"
-              target="_blank"
-            >
-              български
-            </a>
             <span>
-              (bg)
+              Français
             </span>
             <span>
-              (PDF - 16.2 MB)
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
             </span>
           </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title ES
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.  Duis fermentum facilisis ex, ac porta massa. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            <br />
+              Duis fermentum facilisis ex, ac porta massa.
+          </p>
           <div
-            class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1"
+            class="d-flex flex-wrap align-items-baseline gap-2"
           >
             <span>
-              <strong>
-                First published:
-              </strong>
-               01/12/2022
+              Español
             </span>
             <span>
-              <strong>
-                Last updated:
-              </strong>
-               01/09/2023
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
             </span>
           </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="fw-bold mb-1"
+          >
+            File title BG
+          </p>
+          <p
+            class="mb-1"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
+          <div
+            class="d-flex flex-wrap align-items-baseline gap-2"
+          >
+            <span>
+              български
+            </span>
+            <span>
+              (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="/example.html"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
+            </span>
+          </div>
+        </div>
+        <div
+          class="border-top border-dark border-opacity-75 px-3 py-2"
+        >
+          <p
+            class="mb-2 d-inline-block me-2"
+          >
+            Looking for another language which is not on the list?
+          </p>
+          <a
+            href="/example.html"
+          >
+            Find out why.
+          </a>
         </div>
         <div
           class="border-top border-dark border-opacity-75 p-3 d-grid d-md-block"
@@ -2036,21 +2583,21 @@ exports[`OE - File Card translations renders correctly with new attributes downl
             <span
               class="text-not-collapsed"
             >
-              Available translations: (1)
+              Other languages (3)
             </span>
             <span
               class="text-collapsed"
             >
-              Close translations: (1)
+              Other languages (3)
             </span>
             <span
               aria-hidden="true"
             >
               <svg
-                class="bi icon--xs"
+                class="bi icon--2xs icon--rotate-180"
               >
                 <use
-                  xlink:href="/icons.svg#chevron-up"
+                  xlink:href="/icons.svg#caret-down-fill"
                 />
               </svg>
             </span>
@@ -2075,7 +2622,7 @@ exports[`OE - File renders correctly 1`] = `
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--m"
         >
           <use
             xlink:href="/icons.svg#filetype-pdf"
@@ -2089,7 +2636,9 @@ exports[`OE - File renders correctly 1`] = `
           class="fw-bold mb-2"
         >
           <a
+            download
             href="/example.html"
+            target="_blank"
           >
             European Medicines Agency (EMA) stakeholder relations management framework
           </a>
@@ -2277,7 +2826,7 @@ exports[`OE - File renders correctly with new class on translation 1`] = `
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--m"
         >
           <use
             xlink:href="/icons.svg#filetype-pdf"
@@ -2291,7 +2840,9 @@ exports[`OE - File renders correctly with new class on translation 1`] = `
           class="fw-bold mb-2"
         >
           <a
+            download
             href="/example.html"
+            target="_blank"
           >
             European Medicines Agency (EMA) stakeholder relations management framework
           </a>
@@ -2371,7 +2922,7 @@ exports[`OE - File renders correctly with new class on translation 1`] = `
           <span
             class="text-collapsed"
           >
-            Close translations: (1)
+            Other languages (3)
           </span>
           <span
             aria-hidden="true"
@@ -2396,16 +2947,30 @@ exports[`OE - File renders correctly with new class on translation 1`] = `
           <div
             class="d-flex flex-wrap align-items-baseline gap-2"
           >
-            <a
-              class="fw-bold"
-              download
-              href="http://www.africau.edu/images/default/sample.pdf"
-              target="_blank"
-            >
+            <span>
               български
-            </a>
+            </span>
             <span>
               (16.2 MB - PDF)
+            </span>
+            <span
+              class="ms-md-auto"
+            >
+              <a
+                class="fw-bold standalone"
+                download
+                href="http://www.africau.edu/images/default/sample.pdf"
+                target="_blank"
+              >
+                Download
+                <svg
+                  class="ms-2-5 bi icon--fluid"
+                >
+                  <use
+                    xlink:href="/icons.svg#download"
+                  />
+                </svg>
+              </a>
             </span>
           </div>
         </div>
@@ -2428,7 +2993,7 @@ exports[`OE - File renders correctly with new class on translation 1`] = `
             <span
               class="text-collapsed"
             >
-              Close translations: (1)
+              Other languages (3)
             </span>
             <span
               aria-hidden="true"
@@ -2472,7 +3037,7 @@ exports[`OE - File renders correctly with title and link 1`] = `
       >
         <svg
           aria-hidden="true"
-          class="bi icon--m"
+          class="icon--file bi icon--m"
         >
           <use
             xlink:href="/icons.svg#filetype-pdf"
@@ -2486,7 +3051,9 @@ exports[`OE - File renders correctly with title and link 1`] = `
           class="fw-bold mb-2"
         >
           <a
+            download
             href="/example.html"
+            target="_blank"
           >
             European Medicines Agency (EMA) stakeholder relations management framework
           </a>

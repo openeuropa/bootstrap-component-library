@@ -1,16 +1,42 @@
 {# Both controls target the same Bootstrap collapse panel. #}
+{%- set _options = options|default({}) -%}
+{%- set _attributes = create_attribute().merge(_options.attributes ?: create_attribute())
+  .addClass(['btn', 'btn-' ~ _options.variant|default('primary'), 'd-inline-flex', 'align-items-center', 'justify-content-between', 'gap-3'])
+  .setAttribute('type', 'button')
+  .setAttribute('data-bs-toggle', 'collapse')
+  .setAttribute('data-bs-target', '#' ~ id)
+  .setAttribute('aria-controls', id)
+  .setAttribute('aria-expanded', 'false') -%}
+{%- if bottom|default(false) -%}
+  {# The optional link id belongs to the top control; do not duplicate it. #}
+  {%- set _attributes = _attributes.removeAttribute('id') -%}
+{%- elseif _options.id is not empty -%}
+  {%- set _attributes = _attributes.setAttribute('id', _options.id) -%}
+{%- endif -%}
+{%- if _options.disabled|default(false) -%}
+  {%- set _attributes = _attributes.setAttribute('disabled', true).setAttribute('aria-disabled', 'true') -%}
+{%- endif -%}
+{%- set _icon = {
+  name: bottom|default(false) ? 'chevron-up' : 'chevron-down', size: 'xs', path: icon_path,
+}|merge(_options.icon|default({})) -%}
+{%- if bottom|default(false) and _options.icon.name is not empty -%}
+  {%- set _icon = _icon|merge({transformation: 'rotate-180'}) -%}
+{%- endif -%}
+{%- set _icon_markup -%}
+  <span aria-hidden="true">{# -#}
+    {%- include '@oe-bcl/bcl-icon/icon.html.twig' with _icon only -%}
+  </span>{# -#}
+{%- endset -%}
 <div class="border-top border-dark border-opacity-75 p-3 d-grid d-md-block">{# -#}
-  <button class="btn btn-primary d-inline-flex align-items-center justify-content-between gap-3"
-    type="button" data-bs-toggle="collapse" data-bs-target="#{{ id }}"
-    aria-controls="{{ id }}" aria-expanded="false">{# -#}
+  <button {{ _attributes }}>{# -#}
+    {%- if _options.icon_position|default('after') == 'before' -%}
+      {{- _icon_markup -}}
+    {%- endif -%}
     <span class="text-not-collapsed">{{ label }}</span>{# -#}
     <span class="text-collapsed">{{ expanded_label }}</span>{# -#}
-    <span aria-hidden="true">{# -#}
-      {%- include '@oe-bcl/bcl-icon/icon.html.twig' with {
-        name: bottom|default(false) ? 'chevron-up' : 'chevron-down',
-        size: 'xs', path: icon_path,
-      } only -%}
-    </span>{# -#}
+    {%- if _options.icon_position|default('after') != 'before' -%}
+      {{- _icon_markup -}}
+    {%- endif -%}
   </button>{# -#}
 </div>{# -#}
 {#--#}

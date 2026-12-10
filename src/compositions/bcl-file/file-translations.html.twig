@@ -1,8 +1,10 @@
 {#
   Parameters:
   - id (string): unique collapse ID; generated when omitted.
-  - label (link object): collapsed button label (legacy API).
-  - expanded_label (string): expanded button label.
+  - label (link object): collapsed button label. The link object's
+    icon, icon_position and attributes are also supported.
+  - expanded_label (string): optional expanded button label. Falls back to
+    the supplied collapsed label, so existing translated labels stay translated.
   - icon_path (string).
   - items (array): language, language_code, meta, download, first_published,
     last_updated, first_published_label, last_updated_label; optional title and
@@ -17,8 +19,9 @@
     {%- set _count = _count + 1 -%}
   {%- endif -%}
 {%- endfor -%}
-{%- set _label = label.label|default('Available translations: (' ~ _count ~ ')') -%}
-{%- set _expanded_label = expanded_label|default('Close translations: (' ~ _count ~ ')') -%}
+{%- set _label_options = label|default({}) -%}
+{%- set _label = _label_options.label|default('Available translations: (' ~ _count ~ ')') -%}
+{%- set _expanded_label = expanded_label|default(_label_options.label|default('Close translations: (' ~ _count ~ ')')) -%}
 {%- set _icon_path = icon_path|default('') -%}
 
 {%- if attributes is empty -%}
@@ -28,18 +31,18 @@
 {%- if _items is not empty -%}
   <div {{ attributes }}>{# -#}
     {%- include '@oe-bcl/bcl-file/file-translations-toggle.html.twig' with {
-      id: _id, label: _label, expanded_label: _expanded_label, icon_path: _icon_path,
+      id: _id, label: _label, expanded_label: _expanded_label, icon_path: _icon_path, options: _label_options,
     } only -%}
     <div class="collapse" id="{{ _id }}">{# -#}
       {%- for _item in _items -%}
         {%- if _item.type|default('') == 'content' -%}
           <div class="border-top border-dark border-opacity-75 px-3 py-2">{{ _item.content }}</div>{# -#}
         {%- else -%}
-          {%- include '@oe-bcl/bcl-file/file-details.html.twig' with _item only -%}
+          {%- include '@oe-bcl/bcl-file/file-details.html.twig' with _item|merge({icon_path: _icon_path}) only -%}
         {%- endif -%}
       {%- endfor -%}
       {%- include '@oe-bcl/bcl-file/file-translations-toggle.html.twig' with {
-        id: _id, label: _label, expanded_label: _expanded_label, icon_path: _icon_path, bottom: true,
+        id: _id, label: _label, expanded_label: _expanded_label, icon_path: _icon_path, options: _label_options, bottom: true,
       } only -%}
     </div>{# -#}
   </div>{# -#}

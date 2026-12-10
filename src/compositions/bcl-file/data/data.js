@@ -10,7 +10,8 @@ module.exports = {
   last_updated: "01/09/2023",
   icon_path: "/icons.svg",
   download: {
-    label: "Download",
+    label: "English",
+    icon: { name: "" },
     path: "/example.html",
   },
   icon: {
@@ -19,6 +20,7 @@ module.exports = {
   },
   translation: {
     id: "language-dropdown",
+    expanded_label: "Close translations: (1)",
     items: [
       {
         language: "български",
@@ -27,7 +29,8 @@ module.exports = {
         first_published: "01/12/2022",
         last_updated: "01/09/2023",
         download: {
-          label: "Download",
+          label: "български",
+          icon: { name: "" },
           path: "/example.html",
         },
       },

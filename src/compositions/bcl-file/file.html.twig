@@ -1,17 +1,22 @@
 {#
   Parameters:
   - title, title_tag, title_link, title_attributes: optional section heading.
-  - item_title (string): linked document title.
-  - item_title_link (link object): defaults to the download path.
+  - item_title (string): document title.
+  - item_title_link (link object): optional title destination. In the default
+    variant, falls back to download, including its attributes. Card titles are
+    plain text unless this link is supplied.
   - icon (icon object), icon_path (string).
   - text (string), content (markup): document description and additional content.
   - reference_number (string), reference_label (string).
   - language (string), language_code (string), meta (string).
   - first_published, last_updated (string): display dates.
   - first_published_label, last_updated_label (string): date labels.
-  - download (link object): file URL and download attributes.
+  - download (link object): file URL, label, icon and attributes. A supplied
+    label is preserved; otherwise the language is used. Set icon.name to an
+    empty string to omit the download icon. See file-details.html.twig.
+    For the linked language design, set download.label to language.
   - translation (object): see file-translations.html.twig.
-  - variant (string): accepts the legacy default and card variants.
+  - variant (string, default: 'default'): 'card' retains a larger plain title.
   - attributes (Drupal attributes).
 #}
 
@@ -21,6 +26,17 @@
 {%- set _icon_path = icon_path|default('') -%}
 {%- set _download = download|default({}) -%}
 {%- set _translation = translation|default({}) -%}
+{%- set _variant = variant|default('default') -%}
+{%- set _item_title_link = item_title_link|default({}) -%}
+{%- if _item_title_link is empty and _variant != 'card' and _download.path is not empty -%}
+  {%- set _item_title_link = _download|merge({
+    icon: {},
+    attributes: create_attribute()
+      .setAttribute('download', true)
+      .setAttribute('target', '_blank')
+      .merge(_download.attributes ?: create_attribute()),
+  }) -%}
+{%- endif -%}
 
 {%- if attributes is empty -%}
   {%- set attributes = create_attribute() -%}
@@ -42,16 +58,18 @@
       <div class="flex-shrink-0 mb-2 mb-md-0">{# -#}
         {%- include '@oe-bcl/bcl-icon/icon.html.twig' with _icon|merge({
           path: _icon.path|default(_icon_path),
-          attributes: (_icon.attributes ?: create_attribute()).setAttribute('aria-hidden', 'true'),
+          attributes: create_attribute().merge(_icon.attributes ?: create_attribute()).addClass('icon--file').setAttribute('aria-hidden', 'true'),
         }) only -%}
       </div>{# -#}
     {%- endif -%}
     <div class="flex-grow-1">{# -#}
       {%- if _item_title is not empty -%}
-        <p class="fw-bold mb-2">{# -#}
-          {%- include '@oe-bcl/bcl-link/link.html.twig' with {
-            path: _download.path|default('#'),
-          }|merge(item_title_link|default({}))|merge({label: _item_title}) only -%}
+        <p class="{{ _variant == 'card' ? 'fw-medium mb-2 fs-5' : 'fw-bold mb-2' }}">{# -#}
+          {%- if _item_title_link is not empty -%}
+            {%- include '@oe-bcl/bcl-link/link.html.twig' with _item_title_link|merge({label: _item_title}) only -%}
+          {%- else -%}
+            {{- _item_title -}}
+          {%- endif -%}
         </p>{# -#}
       {%- endif -%}
       {%- if text is not empty -%}
@@ -70,6 +88,7 @@
     language_code: language_code|default(''),
     meta: meta|default(''),
     download: _download,
+    icon_path: _icon_path,
     first_published: first_published|default(''),
     last_updated: last_updated|default(''),
     first_published_label: first_published_label|default('First published:'),

@@ -1,41 +1,77 @@
-{# Shared file/translation details. Dates are preformatted display strings. #}
+{#
+  Shared file/translation details. Dates are preformatted display strings.
+  Existing download.label, icon, icon_position and attributes are preserved.
+  When the download label equals the language, render one linked language.
+  Otherwise keep the language and a separate, explicitly labelled download.
+  Without a download label, the language is used as the label.
+  An explicitly empty download.icon.name suppresses the default download icon.
+#}
 {%- set _download = download|default({}) -%}
-<div class="border-top border-dark border-opacity-75 px-3 py-2">{# -#}
-  {%- if title is not empty -%}
-    <p class="fw-bold mb-1">{{ title }}</p>{# -#}
+{%- set _download_label = _download.label|default(language|default('')) -%}
+{%- set _has_download = _download.path is not empty and _download_label is not empty -%}
+{%- if _has_download -%}
+  {%- set _download_icon = {
+    name: 'download', size: 'fluid', path: icon_path|default(''),
+  }|merge(_download.icon|default({})) -%}
+  {%- if _download_icon.name is empty -%}
+    {%- set _download_icon = {} -%}
   {%- endif -%}
-  {%- if description is not empty -%}
-    <p class="mb-1">{{ description }}</p>{# -#}
+  {%- set _download_attributes = create_attribute()
+    .setAttribute('download', true)
+    .setAttribute('target', '_blank')
+    .addClass('fw-bold') -%}
+  {%- if _download_label != language|default('') -%}
+    {%- set _download_attributes = _download_attributes.addClass('standalone') -%}
   {%- endif -%}
-  {%- if language is not empty or meta is not empty -%}
-    <div class="d-flex flex-wrap align-items-baseline gap-2">{# -#}
-      {%- if language is not empty -%}
-        {%- set _download_attributes = create_attribute()
-          .setAttribute('download', true)
-          .setAttribute('target', '_blank')
-          .addClass('fw-bold') -%}
-        {%- include '@oe-bcl/bcl-link/link.html.twig' with _download|merge({
-          label: language,
-          attributes: _download_attributes.merge(_download.attributes ?: create_attribute()),
-        }) only -%}
-        {%- if language_code is not empty -%}
-          <span>({{ language_code }})</span>{# -#}
+  {%- set _download_attributes = _download_attributes.merge(_download.attributes ?: create_attribute()) -%}
+  {%- set _download_markup -%}
+    {%- include '@oe-bcl/bcl-link/link.html.twig' with {
+      icon_position: 'after',
+    }|merge(_download)|merge({
+      label: _download_label,
+      icon: _download_icon,
+      attributes: _download_attributes,
+    }) only -%}
+  {%- endset -%}
+{%- endif -%}
+{%- if title is not empty or description is not empty or language is not empty or meta is not empty or _has_download or first_published is not empty or last_updated is not empty -%}
+  <div class="border-top border-dark border-opacity-75 px-3 py-2">{# -#}
+    {%- if title is not empty -%}
+      <p class="fw-bold mb-1">{{ title }}</p>{# -#}
+    {%- endif -%}
+    {%- if description is not empty -%}
+      <p class="mb-1">{{ description }}</p>{# -#}
+    {%- endif -%}
+    {%- if language is not empty or meta is not empty or _has_download -%}
+      <div class="d-flex flex-wrap align-items-baseline gap-2">{# -#}
+        {%- if language is not empty -%}
+          {%- if _has_download and _download_label == language -%}
+            {{- _download_markup -}}
+          {%- else -%}
+            <span>{{ language }}</span>{# -#}
+          {%- endif -%}
+          {%- if language_code is not empty -%}
+            <span>({{ language_code }})</span>{# -#}
+          {%- endif -%}
         {%- endif -%}
-      {%- endif -%}
-      {%- if meta is not empty -%}
-        <span>{{ meta }}</span>{# -#}
-      {%- endif -%}
-    </div>{# -#}
-  {%- endif -%}
-  {%- if first_published is not empty or last_updated is not empty -%}
-    <div class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1">{# -#}
-      {%- if first_published is not empty -%}
-        <span><strong>{{ first_published_label|default('First published:') }}</strong> {{ first_published }}</span>{# -#}
-      {%- endif -%}
-      {%- if last_updated is not empty -%}
-        <span><strong>{{ last_updated_label|default('Last updated:') }}</strong> {{ last_updated }}</span>{# -#}
-      {%- endif -%}
-    </div>{# -#}
-  {%- endif -%}
-</div>{# -#}
+        {%- if meta is not empty -%}
+          <span>{{ meta }}</span>{# -#}
+        {%- endif -%}
+        {%- if _has_download and (language is empty or _download_label != language) -%}
+          <span class="ms-md-auto">{{ _download_markup }}</span>{# -#}
+        {%- endif -%}
+      </div>{# -#}
+    {%- endif -%}
+    {%- if first_published is not empty or last_updated is not empty -%}
+      <div class="small text-muted d-flex flex-wrap column-gap-3 row-gap-1 mt-1">{# -#}
+        {%- if first_published is not empty -%}
+          <span><strong>{{ first_published_label|default('First published:') }}</strong> {{ first_published }}</span>{# -#}
+        {%- endif -%}
+        {%- if last_updated is not empty -%}
+          <span><strong>{{ last_updated_label|default('Last updated:') }}</strong> {{ last_updated }}</span>{# -#}
+        {%- endif -%}
+      </div>{# -#}
+    {%- endif -%}
+  </div>{# -#}
+{%- endif -%}
 {#--#}
