@@ -13,6 +13,7 @@
               type: "links" or "content" or "image",
               -- for type "links" --
                 links: (link[]),
+                horizontal: (boolean) (default: false),
 
               -- for type "image" --
                 path: "",
@@ -67,13 +68,25 @@
                     {{- item.content }}
                   {%- endif %}
                   {%- if item.type == 'links' %}
-                    {%- for link in item.links -%}
-                      <div class="mb-1">
-                      {%- include '@oe-bcl/bcl-link/link.html.twig' with link|merge({
-                        attributes: (link.attributes ?? create_attribute()).addClass(['standalone'])
-                      }) only -%}
-                      </div>
-                    {%- endfor %}
+                    {%- if item.horizontal ?? false -%}
+                      <ul class="list-unstyled d-flex flex-wrap column-gap-2 row-gap-2 mb-0">
+                        {%- for link in item.links -%}
+                          <li class="d-flex">
+                          {%- include '@oe-bcl/bcl-link/link.html.twig' with link|merge({
+                            attributes: (link.attributes ?? create_attribute()).addClass(['standalone'])
+                          }) only -%}
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- else %}
+                      {%- for link in item.links -%}
+                        <div class="mb-1">
+                        {%- include '@oe-bcl/bcl-link/link.html.twig' with link|merge({
+                          attributes: (link.attributes ?? create_attribute()).addClass(['standalone'])
+                        }) only -%}
+                        </div>
+                      {%- endfor %}
+                    {%- endif %}
                   {%- endif %}
                 {%- endfor %}
               {%- endif -%}

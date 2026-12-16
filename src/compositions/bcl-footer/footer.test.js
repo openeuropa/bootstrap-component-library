@@ -51,6 +51,39 @@ describe("OE - Footer", () => {
       }),
     ).resolves.toMatchSnapshot();
   });
+
+  test("renders correctly with horizontal links", () => {
+    expect.assertions(1);
+
+    return expect(
+      render({
+        rows: [
+          {
+            cols: [
+              {
+                items: [
+                  {
+                    type: "links",
+                    horizontal: true,
+                    links: [
+                      {
+                        label: "First",
+                        path: "/first.html",
+                      },
+                      {
+                        label: "Second",
+                        path: "/second.html",
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      }),
+    ).resolves.toMatchSnapshot();
+  });
 });
 
 describe("OE - Footer EU", () => {
