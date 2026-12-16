@@ -3,6 +3,7 @@ import {
   renderTwigFileAsHtml,
 } from "@openeuropa/bcl-test-utils";
 import { axe, toHaveNoViolations } from "jest-axe";
+import { DrupalAttribute } from "drupal-attribute";
 
 import demoData from "@openeuropa/bcl-data-footer/data";
 import demoDataEU from "@openeuropa/bcl-data-footer/data--eu";
@@ -18,6 +19,37 @@ describe("OE - Footer", () => {
     expect.assertions(1);
 
     return expect(render(demoData)).resolves.toMatchSnapshot();
+  });
+
+  test("renders correctly with link attributes", () => {
+    expect.assertions(1);
+
+    return expect(
+      render({
+        rows: [
+          {
+            cols: [
+              {
+                items: [
+                  {
+                    type: "links",
+                    links: [
+                      {
+                        label: "Example",
+                        path: "/example.html",
+                        attributes: new DrupalAttribute()
+                          .addClass(["p-1"])
+                          .setAttribute("aria-label", "Example link"),
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      }),
+    ).resolves.toMatchSnapshot();
   });
 });
 

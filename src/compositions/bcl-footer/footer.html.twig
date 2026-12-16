@@ -70,7 +70,7 @@
                     {%- for link in item.links -%}
                       <div class="mb-1">
                       {%- include '@oe-bcl/bcl-link/link.html.twig' with link|merge({
-                        attributes: create_attribute().addClass(['standalone'])
+                        attributes: (link.attributes ?? create_attribute()).addClass(['standalone'])
                       }) only -%}
                       </div>
                     {%- endfor %}
