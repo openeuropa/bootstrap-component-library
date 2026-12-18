@@ -1020,3 +1020,80 @@ exports[`OE - Footer renders correctly 1`] = `
   </footer>
 </jest>
 `;
+
+exports[`OE - Footer renders correctly with horizontal links 1`] = `
+<jest>
+  <footer
+    class="bcl-footer bcl-footer--neutral"
+  >
+    <div
+      class="container"
+    >
+      <div
+        class="row"
+      >
+        <div
+          class=""
+        >
+          <ul
+            class="list-unstyled d-flex flex-wrap column-gap-2 row-gap-2 mb-0"
+          >
+            <li
+              class="d-flex"
+            >
+              <a
+                class="standalone"
+                href="/first.html"
+              >
+                First
+              </a>
+            </li>
+            <li
+              class="d-flex"
+            >
+              <a
+                class="standalone"
+                href="/second.html"
+              >
+                Second
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</jest>
+`;
+
+exports[`OE - Footer renders correctly with link attributes 1`] = `
+<jest>
+  <footer
+    class="bcl-footer bcl-footer--neutral"
+  >
+    <div
+      class="container"
+    >
+      <div
+        class="row"
+      >
+        <div
+          class=""
+        >
+          <div
+            class="mb-1"
+          >
+            <a
+              aria-label="Example link"
+              class="p-1 standalone"
+              href="/example.html"
+            >
+              Example
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</jest>
+`;
