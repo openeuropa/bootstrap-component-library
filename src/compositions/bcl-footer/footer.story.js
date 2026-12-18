@@ -31,6 +31,52 @@ export default {
 export const NeutralFooter = () => footer(correctPaths(footerData));
 NeutralFooter.storyName = "Neutral footer";
 
+const isIconLinks = (item) =>
+  item?.type === "links" && item.links.every((link) => link.icon);
+
+const withSocialMediaRow = (data) => {
+  const [topRow, ...otherRows] = data.rows;
+  const socialLinks = topRow.cols.flatMap((col) => col.items).find(isIconLinks);
+
+  return {
+    ...data,
+    rows: [
+      {
+        ...topRow,
+        cols: topRow.cols.map((col) => ({
+          ...col,
+          // Drop the social links and the title above them.
+          items: col.items.filter(
+            (item, index) =>
+              !isIconLinks(item) && !isIconLinks(col.items[index + 1]),
+          ),
+        })),
+      },
+      {
+        extra_classes: "pt-4",
+        cols: [
+          {
+            classes:
+              "col-12 d-flex flex-wrap align-items-center column-gap-3-5 row-gap-2",
+            items: [
+              {
+                type: "content",
+                content: "<p class='fw-bold mb-0'>Follow us</p>",
+              },
+              { ...socialLinks, horizontal: true },
+            ],
+          },
+        ],
+      },
+      ...otherRows,
+    ],
+  };
+};
+
+export const HorizontalLinks = () =>
+  footer(correctPaths(withSocialMediaRow(footerData)));
+HorizontalLinks.storyName = "Neutral footer with horizontal links";
+
 export const FooterEU = () => footer(correctPaths(footerDataEU));
 
 FooterEU.storyName = "Footer EU";
